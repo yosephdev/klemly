@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    .hover-lift {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, .15) !important;
+    }
+
+    .progress {
+        background-color: #e9ecef;
+        border-radius: 1rem;
+    }
+
+    .progress-bar {
+        border-radius: 1rem;
+    }
+
+    .mentor-avatar {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container pt-5">
+    <div class="row">
+        <div class="col-12 mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="mb-0">Your Mentor Matches</h2>
+                <a href="{% url 'masteryhub:mentor_matching' %}" class="btn btn-outline-primary">
+                    <i class="fas fa-sliders-h me-2"></i>Adjust Preferences
+                </a>
+            </div>
+            {% if total_matches %}
+            <p class="text-muted mt-2">Found {{ total_matches }} potential mentors for you</p>
+            {% endif %}
+        </div>
+
+        {% if matches %}
+        {% for match in matches %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 shadow-sm hover-lift">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="{{ match.mentor.avatar.url|default:'/static/images/default-avatar.png' }}"
+                            alt="{{ match.mentor.user.get_full_name }}" class="rounded-circle me-3 mentor-avatar">
+                        <div>
+                            <h5 class="card-title mb-1">{{ match.mentor.user.get_full_name }}</h5>
+                            <p class="text-muted small mb-0">{{ match.mentor.title|default:"Mentor" }}</p>
+                        </div>
+                    </div>
+
+                    <div class="match-scores mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small">Skill Match</span>
+                            <span class="small fw-bold">{{ match.skill_match }}%</span>
+                        </div>
+                        <div class="progress mb-2" style="height: 8px;">
+                            <div class="progress-bar bg-success" style="width: {{ match.skill_match }}%"></div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small">Teaching Style</span>
+                            <span class="small fw-bold">{{ match.style_match }}%</span>
+                        </div>
+                        <div class="progress mb-2" style="height: 8px;">
+                            <div class="progress-bar bg-info" style="width: {{ match.style_match }}%"></div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small">Availability</span>
+                            <span class="small fw-bold">{{ match.availability_match }}%</span>
+                        </div>
+                        <div class="progress mb-2" style="height: 8px;">
+                            <div class="progress-bar bg-primary" style="width: {{ match.availability_match }}%"></div>
+                        </div>
+
+                        <div class="d-flex justify-content-between text-muted mt-2">
+                            <span class="fw-bold">Overall Match:</span>
+                            <span class="fw-bold text-primary">{{ match.total_match }}%</span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">                       
+                        <a href="{% url 'profiles:view_mentor_profile' match.mentor.user.username %}"
+                            class="btn btn-outline-primary">
+                            <i class="fas fa-user me-2"></i>View Profile
+                        </a>
+                        <a href="{% url 'masteryhub:request_mentorship_profile' profile_id=match.mentor.user.profile.id %}"
+                            class="btn btn-primary">
+                            <i class="fas fa-handshake me-2"></i>Request Mentorship
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="col-12">
+            <div class="text-center py-5">
+                <img src="{% static 'images/no-matches.svg' %}" alt="No matches found" class="img-fluid mb-4"
+                    style="max-width: 250px;">
+                <h4>No Matches Found</h4>
+                <p class="text-muted mb-4">We couldn't find any mentors matching your criteria.</p>
+                <a href="{% url 'masteryhub:mentor_matching' %}" class="btn btn-primary">
+                    <i class="fas fa-redo me-2"></i>Try Different Preferences
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block postloadjs %}
+{{ block.super }}
+<script>
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'))
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl)
+    })
+</script>
+{% endblock %}
