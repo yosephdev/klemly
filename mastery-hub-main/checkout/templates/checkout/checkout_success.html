@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% load static %}
+{% load checkout_tags %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container pt-4 mt-5">
+    <div class="row">
+        <div class="col text-center">
+            <div class="mb-4">
+                <i class="fas fa-check-circle text-success" style="font-size: 3rem;"></i>
+            </div>
+            <h2 class="logo-font mb-4">Thank You for Your Purchase!</h2>
+            <p class="text-muted">
+                Order confirmation #{{ order.order_number }} has been sent to
+                <strong>{{ order.email }}</strong>
+            </p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <!-- Order Info Section -->
+                    <div class="mb-4">
+                        <h5 class="card-title border-bottom pb-2">Order Information</h5>
+                        <div class="row">
+                            <div class="col-6">
+                                <p class="mb-0"><strong>Order Number:</strong></p>
+                                <p class="text-muted">{{ order.order_number }}</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="mb-0"><strong>Order Date:</strong></p>
+                                <p class="text-muted">{{ order.date }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Details Section -->
+                    <div class="mb-4">
+                        <h5 class="card-title border-bottom pb-2">Order Details</h5>
+                        {% for item in order.lineitems.all %}
+                        <div class="row mb-2">
+                            <div class="col-8">
+                                <p class="mb-0">{{ item.session.title }}</p>
+                                <small class="text-muted">Quantity: {{ item.quantity }} @ ${{ item.price }} each</small>
+                            </div>
+                            <div class="col-4 text-right">
+                                <p class="mb-0">${{ item.quantity|multiply:item.price }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Delivery Info Section -->
+                    <div class="mb-4">
+                        <h5 class="card-title border-bottom pb-2">Delivery Information</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong>Full Name:</strong> {{ order.full_name }}</p>
+                                <p class="mb-1"><strong>Address:</strong> {{ order.street_address1 }}</p>
+                                {% if order.street_address2 %}
+                                <p class="mb-1">{{ order.street_address2 }}</p>
+                                {% endif %}
+                                <p class="mb-1">{{ order.town_or_city }}</p>
+                                {% if order.county %}
+                                <p class="mb-1">{{ order.county }}</p>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {% if order.postcode %}
+                                <p class="mb-1"><strong>Postal Code:</strong> {{ order.postcode }}</p>
+                                {% endif %}
+                                <p class="mb-1"><strong>Country:</strong> {{ order.country }}</p>
+                                <p class="mb-1"><strong>Phone:</strong> {{ order.phone_number }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Billing Info Section -->
+                    <div class="mb-4">
+                        <h5 class="card-title border-bottom pb-2">Billing Summary</h5>
+                        <div class="row">
+                            <div class="col-6">
+                                <p class="mb-1">Order Total:</p>
+                                {% if order.delivery_cost %}
+                                <p class="mb-1">Delivery:</p>
+                                {% endif %}
+                                <p class="mb-1"><strong>Grand Total:</strong></p>
+                            </div>
+                            <div class="col-6 text-right">
+                                <p class="mb-1">${{ order.order_total }}</p>
+                                {% if order.delivery_cost %}
+                                <p class="mb-1">${{ order.delivery_cost }}</p>
+                                {% endif %}
+                                <p class="mb-1"><strong>${{ order.grand_total }}</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-center mt-4">
+                {% if from_profile %}
+                <a href="{% url 'profiles:view_profile' %}" class="btn btn-outline-dark">
+                    <i class="fas fa-angle-left me-2"></i>Back to Profile
+                </a>
+                {% else %}
+                <a href="{% url 'masteryhub:session_list' %}" class="btn btn-primary">
+                    <i class="fas fa-graduation-cap me-2"></i> Browse More Sessions
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% endblock %}
+
+{% block postloadjs %}
+{{ block.super }}
+{% endblock %}
