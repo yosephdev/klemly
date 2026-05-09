@@ -28,7 +28,6 @@ django-cors-headers==4.4.0
 django-countries==7.6.1
 django-crispy-forms==2.3
 django-db-connection-pool==1.2.5
-django-db-geventpool==4.0.6
 django-environ==0.11.2
 django-extensions==3.2.3
 django-postmark==0.1.6
@@ -39,7 +38,6 @@ djangorestframework==3.15.2
 Faker==33.1.0
 flower==2.0.1
 graphviz==0.20.3
-greenlet==3.0.3
 gunicorn==22.0.0
 httplib2==0.22.0
 humanize==4.12.2
@@ -76,7 +74,6 @@ redis==5.0.1
 requests==2.32.3
 s3transfer==0.10.3
 six==1.16.0
-SQLAlchemy==2.0.31
 sqlparams==6.0.1
 sqlparse==0.5.0
 stripe==11.3.0
