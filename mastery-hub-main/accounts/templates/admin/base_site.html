@@ -1,0 +1,17 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" type="text/css" href="{% static 'css/admin_custom.css' %}">
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    <h1>MasteryHub Administration</h1>
+    <ul>
+        <li><a href="{% url 'accounts:admin_dashboard' %}">Custom Dashboard</a></li>
+        <li><a href="{% url 'admin:index' %}">Django Admin</a></li>
+    </ul>
+</div>
+{% endblock %}
