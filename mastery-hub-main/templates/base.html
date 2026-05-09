@@ -1,0 +1,256 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Title — placed first so browsers can display it immediately -->
+    <title>{% block page_title %}MasteryHub — Mentorship & Skill Sharing{% endblock %}</title>
+
+    <!-- Meta Tags -->
+    {% block meta %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description"
+        content="MasteryHub - Professional Skill-Sharing Platform. Connect with expert mentors, learn new skills, and advance your career through personalized mentorship and online learning.">
+    <meta name="keywords"
+        content="skill sharing, professional development, mentorship, online learning, career growth, expert mentors, professional skills, career advancement">
+    <meta name="author" content="MasteryHub">
+    <meta name="theme-color" content="#2193b0">
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{% block og_title %}MasteryHub - Professional Skill-Sharing Platform{% endblock %}">
+    <meta property="og:description"
+        content="{% block og_description %}Connect with expert mentors and advance your career through personalized mentorship{% endblock %}">
+    <meta property="og:image" content="{% static 'images/og-image.jpg' %}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    {% endblock %}
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/favicon/apple-touch-icon.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon/favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicon/favicon-16x16.png' %}">
+    <link rel="manifest" href="{% static 'images/favicon/site.webmanifest' %}">
+    {% block extra_meta %}{% endblock %}
+
+    <!-- Preload Critical Assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Core CSS -->
+    {% block corecss %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% endblock %}
+    {% block extra_css %}{% endblock %}
+
+    <!-- Core JavaScript (defer keeps render unblocked) -->
+    {% block corejs %}
+    <script src="https://kit.fontawesome.com/3b20d96fa9.js" crossorigin="anonymous" defer></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+        integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="{% static 'js/custom.js' %}" defer></script>
+    {% endblock %}
+    {% block extra_js %}{% endblock %}
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <!-- Skip to main content (accessibility) -->
+    <a href="#main-content" class="skip-link visually-hidden-focusable">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header-main sticky-top">
+        <!-- Announcement Bar -->
+        <div class="announcement-bar py-2 bg-secondary text-white">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="announcement-text">
+                        <span id="carousel-text" class="fw-medium">
+                            Follow your dream!&nbsp;&nbsp;<i class="fa-solid fa-trophy text-warning" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <div class="announcement-actions d-none d-md-block">
+                        {% if user.is_authenticated %}
+                            {% if user.profile.is_expert %}
+                            <a href="{% url 'masteryhub:expert_dashboard' %}" class="text-white text-decoration-none">
+                                <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Mentor Dashboard
+                            </a>
+                            {% else %}
+                            <a href="{% url 'masteryhub:mentee_dashboard' %}" class="text-white text-decoration-none">
+                                <i class="fas fa-graduation-cap" aria-hidden="true"></i> My Dashboard
+                            </a>
+                            {% endif %}
+                        {% else %}
+                        <a href="{% url 'accounts:signup' %}" class="text-white text-decoration-none">
+                            <i class="fas fa-user-plus" aria-hidden="true"></i> Join Now — it's free
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container">
+                <!-- Logo -->
+                <a class="navbar-brand" href="{% url 'home:index' %}">
+                    <img src="{% static 'images/logo.png' %}" alt="MasteryHub Logo" height="40">
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navigation Items -->
+                <div class="collapse navbar-collapse" id="mainNav">
+                    {% include 'includes/main-nav.html' %}
+                    {% include 'includes/mobile-header.html' %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Django Messages — rendered as Bootstrap toasts -->
+    {% if messages %}
+    <div class="message-container position-fixed top-0 end-0 p-3" style="z-index: 1055;" aria-live="polite" aria-atomic="true">
+        {% for message in messages %}
+            {% with message.level as level %}
+                <div class="toast align-items-center border-0
+                    {% if level == 40 %}bg-danger text-white
+                    {% elif level == 30 %}bg-warning text-dark
+                    {% elif level == 25 %}bg-success text-white
+                    {% else %}bg-info text-white{% endif %}"
+                    role="alert" aria-live="assertive" aria-atomic="true"
+                    data-bs-autohide="true" data-bs-delay="5000">
+                    <div class="d-flex">
+                        <div class="toast-body fw-semibold">
+                            {% if level == 40 %}<i class="fas fa-times-circle me-2"></i>{% endif %}
+                            {% if level == 30 %}<i class="fas fa-exclamation-triangle me-2"></i>{% endif %}
+                            {% if level == 25 %}<i class="fas fa-check-circle me-2"></i>{% endif %}
+                            {% if level == 20 %}<i class="fas fa-info-circle me-2"></i>{% endif %}
+                            {{ message }}
+                        </div>
+                        <button type="button"
+                            class="btn-close {% if level != 30 %}btn-close-white{% endif %} me-2 m-auto"
+                            data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+            {% endwith %}
+        {% endfor %}
+    </div>
+    {% endif %}
+
+
+    {% block page_header %}{% endblock %}
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-shrink-0">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-5 bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Company Info -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-4">About MasteryHub</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="{% url 'home:about' %}" class="text-decoration-none text-muted">About
+                                Us</a></li>
+                        <li class="mb-2"><a href="{% url 'home:contact' %}"
+                                class="text-decoration-none text-muted">Contact</a></li>
+                        <li class="mb-2"><a href="{% url 'checkout:pricing' %}"
+                                class="text-decoration-none text-muted">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Community -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-4">Community</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="{% url 'masteryhub:search_mentors' %}"
+                                class="text-decoration-none text-muted">Find a Mentor</a></li>
+                        <li class="mb-2"><a href="{% url 'masteryhub:forum_list' %}"
+                                class="text-decoration-none text-muted">Discussion Forums</a></li>
+                        <li class="mb-2"><a href="{% url 'masteryhub:report_concern' %}"
+                                class="text-decoration-none text-muted">Report Concern</a></li>
+                    </ul>
+                </div>
+
+                <!-- Mentor Services -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-4">For Mentors</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="{% url 'masteryhub:become_mentor' %}"
+                                class="text-decoration-none text-muted">Become a Mentor</a></li>
+                        <li class="mb-2"><a href="{% url 'masteryhub:mentor_help' %}"
+                                class="text-decoration-none text-muted">Help Center</a></li>
+                        <li class="mb-2"><a href="{% url 'masteryhub:mentor_rules' %}"
+                                class="text-decoration-none text-muted">Guidelines</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-4">Stay Updated</h5>
+                    <form action="https://herokuapp.us22.list-manage.com/subscribe/post?u=a275e3dd2f77917d9aca96c96&amp;id=e536f9e1e0" 
+                          method="post" class="newsletter-form" target="_blank" novalidate>
+                          
+                        <div class="mb-3">
+                            <label for="mce-EMAIL" class="form-label">Subscribe to our newsletter</label>
+                            <input type="email" class="form-control" id="mce-EMAIL" name="EMAIL"
+                                   placeholder="Enter your email" required>
+                        </div>
+                
+                        <!-- Hidden field for bot prevention -->
+                        <div style="position: absolute; left: -5000px;" aria-hidden="true">
+                            <input type="text" name="b_a275e3dd2f77917d9aca96c96_e536f9e1e0" tabindex="-1" value="">
+                        </div>
+                
+                        <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+                    </form>
+                </div>                     
+            </div>
+
+            <!-- Social Links -->
+            <div class="row mt-5">
+                <div class="col-12 text-center">
+                    <div class="social-links mb-4">
+                        <a href="https://www.facebook.com/skillsharinghub/" class="text-muted me-3" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+                        <a href="https://twitter.com/skillsharinghub" class="text-muted me-3" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-twitter fa-lg"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/company/skillsharinghub/" class="text-muted me-3" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-linkedin-in fa-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/skillsharinghub/" class="text-muted" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                    </div>                    
+                    <p class="text-muted mb-1">&copy; {% now "Y" %} MasteryHub. All rights reserved.</p>
+                    <p class="text-muted small">
+                        <a href="https://www.termsfeed.com/live/0f539249-0d33-4a4c-b95d-a62c56808701"
+                            class="text-muted text-decoration-none">Privacy Policy</a> &middot;
+                        <a href="https://www.termsfeed.com/live/1c785e96-6ff6-4948-99ff-c333f8923466"
+                            class="text-muted text-decoration-none">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    {% block postloadjs %}
+    {% endblock %}
+</body>
+
+</html>

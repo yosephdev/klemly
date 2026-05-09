@@ -1,0 +1,48 @@
+{% extends "account/base.html" %}
+{% load i18n %}
+{% load account %}
+
+{% block head_title %}{% trans "Verify Your Email Address" %}{% endblock %}
+
+{% block content %}
+<div class="account-container">
+  <div class="container">
+    <div class="row justify-content-center w-100">
+      <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-body p-5 text-center">
+            <div class="mb-4">
+              <i class="fas fa-envelope-open-text text-primary" style="font-size: 4rem;"></i>
+            </div>
+            
+            <h2 class="mb-4">{% trans "Verify Your Email Address" %}</h2>
+            
+            <p class="mb-4">
+              {% blocktrans %}
+              We've sent an email to <strong>{{ email }}</strong> to verify your email address.
+              Please click the link in that email to continue.
+              {% endblocktrans %}
+            </p>
+            
+            <div class="alert alert-info mb-4">
+              <i class="fas fa-info-circle me-2"></i>
+              {% blocktrans %}
+              If you don't see the email in your inbox, please check your spam folder or wait a few minutes for it to arrive.
+              {% endblocktrans %}
+            </div>
+            
+            <div class="d-grid gap-2 mt-4">
+              <a href="{% url 'home:index' %}" class="btn btn-primary">
+                <i class="fas fa-home me-2"></i>{% trans "Return to Home" %}
+              </a>
+              <a href="{% url 'accounts:login' %}" class="btn btn-outline-dark">
+                <i class="fas fa-sign-in-alt me-2"></i>{% trans "Back to Login" %}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

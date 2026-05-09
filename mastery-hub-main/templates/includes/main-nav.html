@@ -1,0 +1,183 @@
+{% load static %}
+<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="browseDropdown" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            <i class="fas fa-compass me-1"></i>Browse
+        </a>
+        <ul class="dropdown-menu dropdown-menu-animated shadow-sm border-0" aria-labelledby="browseDropdown">
+            <li>
+                <a class="dropdown-item d-flex align-items-center" href="{% url 'masteryhub:session_list' %}">
+                    <i class="fas fa-calendar-alt fa-fw text-success me-2"></i>
+                    <div>
+                        <span class="d-block">Live Sessions</span>
+                        <small class="text-muted">Upcoming learning sessions</small>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item d-flex align-items-center" href="{% url 'masteryhub:browse_skills' %}">
+                    <i class="fas fa-laptop-code fa-fw text-primary me-2"></i>
+                    <div>
+                        <span class="d-block">All Skills</span>
+                        <small class="text-muted">Browse all available skills</small>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <hr class="dropdown-divider">
+            </li>
+            <li>
+                <a class="dropdown-item d-flex align-items-center" href="{% url 'masteryhub:search_mentors' %}">
+                    <i class="fas fa-users fa-fw text-info me-2"></i>
+                    <div>
+                        <span class="d-block">Find Mentors</span>
+                        <small class="text-muted">Connect with expert mentors</small>
+                    </div>
+                </a>
+            </li>
+        </ul>
+    </li>
+
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="communityDropdown" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            <i class="fas fa-users me-1"></i>Community
+        </a>
+        <ul class="dropdown-menu dropdown-menu-animated shadow-sm border-0" aria-labelledby="communityDropdown">
+            <li>
+                <a class="dropdown-item d-flex align-items-center" href="{% url 'masteryhub:forum_list' %}">
+                    <i class="fas fa-comments fa-fw text-primary me-2"></i>
+                    <div>
+                        <span class="d-block">Discussion Forums</span>
+                        <small class="text-muted">Join the conversation</small>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item d-flex align-items-center" href="{% url 'masteryhub:matching_results' %}">
+                    <i class="fas fa-handshake fa-fw text-success me-2"></i>
+                    <div>
+                        <span class="d-block">Mentor Matching</span>
+                        <small class="text-muted">Find your perfect mentor match</small>
+                    </div>
+                </a>
+            </li>
+        </ul>
+    </li>
+
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="resourcesDropdown" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            <i class="fas fa-book me-1"></i>Resources
+        </a>
+        <ul class="dropdown-menu dropdown-menu-animated shadow-sm border-0" aria-labelledby="resourcesDropdown">
+            <li>
+                <a class="dropdown-item d-flex align-items-center" href="{% url 'masteryhub:mentor_help' %}">
+                    <i class="fas fa-question-circle fa-fw text-warning me-2"></i>
+                    <div>
+                        <span class="d-block">Help Center</span>
+                        <small class="text-muted">Get support and guidance</small>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item d-flex align-items-center" href="{% url 'home:about' %}">
+                    <i class="fas fa-info-circle fa-fw text-info me-2"></i>
+                    <div>
+                        <span class="d-block">About Us</span>
+                        <small class="text-muted">Learn about MasteryHub</small>
+                    </div>
+                </a>
+            </li>
+        </ul>
+    </li>
+</ul>
+
+<form class="d-flex mx-lg-3 search-form" method="GET" action="{% url 'home:search_results' %}">
+    <div class="input-group">
+        <input class="form-control search-input" type="search" name="q" placeholder="Search skills, mentors..."
+            aria-label="Search">
+        <button class="btn btn-dark" type="submit">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+</form>
+
+<ul class="navbar-nav ms-auto">
+    {% if request.user.is_authenticated %}
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle user-menu" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            {% if request.user.profile.avatar %}
+            <img src="{{ request.user.profile.avatar.url }}" alt="Profile" class="rounded-circle me-2" width="32"
+                height="32">
+            {% else %}
+            <i class="fas fa-user-circle fa-lg me-2"></i>
+            {% endif %}
+            {{ request.user.get_short_name|default:request.user.username }}
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-animated shadow-sm border-0"
+            aria-labelledby="userDropdown">
+            <li class="dropdown-header">
+                <h6 class="mb-0">Welcome!</h6>
+                <small class="text-muted">{{ request.user.email }}</small>
+            </li>
+            <li>
+                <hr class="dropdown-divider">
+            </li>
+            <li>
+                <a class="dropdown-item d-flex align-items-center" href="{% url 'profiles:edit_profile' %}">
+                    <i class="fas fa-user-edit fa-fw text-primary me-2"></i>Edit Profile
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item d-flex align-items-center" href="{% url 'masteryhub:my_mentorships' %}">
+                    <i class="fas fa-graduation-cap fa-fw text-success me-2"></i>My Learning
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item d-flex align-items-center" href="{% url 'masteryhub:my_orders' %}">
+                    <i class="fas fa-shopping-bag fa-fw text-info me-2"></i>My Orders
+                </a>
+            </li>
+            {% if request.user.profile.is_expert %}
+            <li>
+                <a class="dropdown-item d-flex align-items-center" href="{% url 'masteryhub:expert_dashboard' %}">
+                    <i class="fas fa-chalkboard-teacher fa-fw text-info me-2"></i>Mentor Dashboard
+                </a>
+            </li>
+            {% endif %}
+            <li>
+                <hr class="dropdown-divider">
+            </li>
+            <li>
+                <a class="dropdown-item d-flex align-items-center text-danger" href="{% url 'accounts:logout' %}">
+                    <i class="fas fa-sign-out-alt fa-fw me-2"></i>Sign Out
+                </a>
+            </li>
+        </ul>
+    </li>
+    {% else %}
+    <li class="nav-item">
+        <a href="{% url 'accounts:login' %}" class="nav-link">
+            <i class="fas fa-sign-in-alt me-1"></i>Sign In
+        </a>
+    </li>
+    <li class="nav-item">
+        <a href="{% url 'accounts:signup' %}" class="btn btn-primary ms-2">
+            <i class="fas fa-user-plus me-1"></i>Sign Up
+        </a>
+    </li>
+    {% endif %}
+
+    <li class="nav-item">
+        <a class="nav-link position-relative" href="{% url 'checkout:view_cart' %}">
+            <i class="fas fa-shopping-cart fa-lg"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary">
+                <span class="cart-total">${{ cart.get_total_price|default:"0.00"|floatformat:2 }}</span>
+            </span>
+        </a>
+    </li>
+
+</ul>
