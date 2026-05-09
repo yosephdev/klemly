@@ -1,0 +1,397 @@
+{% extends "base.html" %}
+{% load static %}
+{% load socialaccount %}
+{% load custom_filters %}
+
+
+{% block meta %}
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="description"
+    content="Skill Sharing Platform for Professionals - Share and learn new professional skills, find a career mentor, and upskill through online learning and mentorship programs.">
+<meta name="keywords"
+    content="skill sharing, professional development, career growth, mentorship, online learning, upskilling, reskilling, share professional skills, learn new skills, develop expertise, business skills, industry knowledge, career mentor, professional mentoring, mentor-mentee matching, executive mentorship, online workshops, virtual training, video courses, expert webinars, skill assessment, professionals, upskilling, career changers, subject matter experts, thought leaders, premium content, coaching, certification, corporate training">
+<meta name="google-site-verification" content="C_Jpir9cZiEvoTRaINbuSHLRKPM1zieO2zLeAziQfiY">
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/home.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        {% for slide in slides %}
+        <button type="button" 
+        data-bs-target="#heroCarousel" 
+        data-bs-slide-to="{{ forloop.counter0 }}" 
+        {% if forloop.first %}class="active"{% endif %} 
+        aria-label="Slide {{ forloop.counter }}">
+        </button>
+        {% endfor %}
+    </div>
+
+    <div class="carousel-inner">
+        {% for slide in slides %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <img src="{{ slide.image }}" alt="{{ slide.alt }}" class="d-block w-100">
+            <div class="carousel-caption">
+                <h2>{{ slide.heading }}</h2>
+                <p>{{ slide.caption }}</p>
+                <a href="{{ slide.button_url }}" class="btn {{ slide.button_class }}">{{ slide.button_text }}</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+{% if not user.is_authenticated %}
+<section class="signup-section py-5 bg-info">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="display-4 mb-4 text-white">Start Your Learning Journey Today</h2>
+                <p class="lead text-white-75 mb-5">Join thousands of professionals enhancing their skills with
+                    expert-led sessions and personalized mentorship.</p>
+                <div class="signup-buttons">
+                    <a href="{% url 'accounts:signup' %}" class="btn btn-light btn-lg mx-2 mb-3 mb-md-0">
+                        <i class="fas fa-user-plus me-2"></i> Sign Up Free
+                    </a>
+                    {% get_providers as socialaccount_providers %}
+                    {% for provider in socialaccount_providers %}
+                    {% if provider.id == 'google' %}
+                    <a href="{% provider_login_url 'google' %}" class="btn btn-outline-light btn-lg mx-2">
+                        <i class="fab fa-google me-2"></i> Continue with Google
+                    </a>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="how-it-works-section py-5 bg-light">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="display-4 mb-3">How It Works</h2>
+                <p class="lead text-muted">Four simple steps to start your learning journey</p>
+            </div>
+        </div>
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="process-card hover-lift">
+                    <div class="process-icon bg-primary text-white mb-4">
+                        <i class="fas fa-user-circle fa-2x"></i>
+                    </div>
+                    <h5 class="mb-3">Create Profile</h5>
+                    <p class="text-muted">Set up your personalized learning profile and goals</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="process-card hover-lift">
+                    <div class="process-icon bg-success text-white mb-4">
+                        <i class="fas fa-search fa-2x"></i>
+                    </div>
+                    <h5 class="mb-3">Explore Skills</h5>
+                    <p class="text-muted">Browse through various skills and expert mentors</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="process-card hover-lift">
+                    <div class="process-icon bg-info text-white mb-4">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                    <h5 class="mb-3">Connect</h5>
+                    <p class="text-muted">Schedule sessions with your chosen mentors</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="process-card hover-lift">
+                    <div class="process-icon bg-warning text-white mb-4">
+                        <i class="fas fa-chart-line fa-2x"></i>
+                    </div>
+                    <h5 class="mb-3">Track Progress</h5>
+                    <p class="text-muted">Monitor your growth and achieve your goals</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="featured-skills-section py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="display-4 mb-3">Featured Skills</h2>
+                <p class="lead text-muted">Popular skills to advance your career</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="skill-card card h-100 shadow-sm hover-lift">
+                    <div class="skill-image-wrapper">
+                        <img src="{% static 'images/web-development.webp' %}" class="card-img-top" alt="Web Development"
+                            loading="lazy">
+                        <div class="skill-overlay">
+                            <span class="badge bg-primary text-white">Most Popular</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Web Development</h5>
+                        <p class="card-text text-muted">Build modern, responsive websites using the latest technologies.</p>
+                        <div class="skill-stats d-flex justify-content-between mb-3">
+                            <span><i class="fas fa-users text-primary"></i> 1.2k+ Students</span>
+                            <span><i class="fas fa-star text-warning"></i> 4.8/5</span>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'masteryhub:mentor_matching' %}?skill=web-development" class="btn btn-primary">
+                                <i class="fas fa-search me-2"></i>Find Mentors
+                            </a>
+                            {% if web_dev_sessions %}
+                                {% for session in web_dev_sessions %}
+                                    <a href="{% url 'masteryhub:view_session' session_id=session.id %}" class="btn btn-outline-primary">
+                                        <i class="fas fa-book-open me-2"></i>{{ session.title }}
+                                    </a>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-muted">No sessions available.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="skill-card card h-100 shadow-sm hover-lift">
+                    <div class="skill-image-wrapper">
+                        <img src="{% static 'images/digital-marketing.webp' %}" class="card-img-top"
+                            alt="Digital Marketing" loading="lazy">
+                        <div class="skill-overlay">
+                            <span class="badge bg-success text-white">Trending</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Digital Marketing</h5>
+                        <p class="card-text text-muted">Master digital marketing strategies for impactful campaigns.</p>
+                        <div class="skill-stats d-flex justify-content-between mb-3">
+                            <span><i class="fas fa-users text-primary"></i> 956 Students</span>
+                            <span><i class="fas fa-star text-warning"></i> 4.7/5</span>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'masteryhub:mentor_matching' %}?skill=digital-marketing" class="btn btn-primary">
+                                <i class="fas fa-search me-2"></i>Find Mentors
+                            </a>
+                            {% if digital_marketing_sessions %}
+                                {% for session in digital_marketing_sessions %}
+                                    <a href="{% url 'masteryhub:view_session' session_id=session.id %}" class="btn btn-outline-primary">
+                                        <i class="fas fa-book-open me-2"></i>{{ session.title }}
+                                    </a>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-muted">No sessions available.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="skill-card card h-100 shadow-sm hover-lift">
+                    <div class="skill-image-wrapper">
+                        <img src="{% static 'images/data-science.webp' %}" class="card-img-top" alt="Data Science"
+                            loading="lazy">
+                        <div class="skill-overlay">
+                            <span class="badge bg-info text-white">Hot</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Data Science</h5>
+                        <p class="card-text text-muted">Analyze and visualize data to unlock insights.</p>
+                        <div class="skill-stats d-flex justify-content-between mb-3">
+                            <span><i class="fas fa-users text-primary"></i> 845 Students</span>
+                            <span><i class="fas fa-star text-warning"></i> 4.9/5</span>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'masteryhub:mentor_matching' %}?skill=data-science" class="btn btn-primary">
+                                <i class="fas fa-search me-2"></i>Find Mentors
+                            </a>
+                            {% if data_science_sessions %}
+                                {% for session in data_science_sessions %}
+                                    <a href="{% url 'masteryhub:view_session' session_id=session.id %}" class="btn btn-outline-primary">
+                                        <i class="fas fa-book-open me-2"></i>{{ session.title }}
+                                    </a>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-muted">No sessions available.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="creative-mentors py-5 bg-light">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="section-title display-4 mb-3">Learn from Creative Mentors</h2>
+                <p class="lead text-muted">Connect with industry experts who are passionate about sharing their
+                    knowledge</p>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            {% for mentor in mentors %}
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="mentor-card h-100 shadow-sm rounded-lg overflow-hidden hover-scale">
+                    <div class="mentor-image-wrapper">
+                        <img src="{{ mentor.image.url }}" class="card-img-top mentor-image" alt="{{ mentor.name }}"
+                            loading="lazy">
+                        <div class="mentor-overlay">
+                            <div class="mentor-specialty">{{ mentor.specialty }}</div>
+                        </div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title mb-1">{{ mentor.name }}</h5>
+                        <p class="text-muted small mb-3">{{ mentor.field }}</p>
+                        <div class="mentor-stats d-flex justify-content-around mb-3">
+                            <div class="stat">
+                                <i class="fas fa-star text-warning"></i>
+                                <span>{{ mentor.rating }}</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-users text-info"></i>
+                                <span>{{ mentor.students_count }}</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-certificate text-success"></i>
+                                <span>{{ mentor.sessions_count }}</span>
+                            </div>
+                        </div>
+                        {% if not mentor.is_demo %}
+                        <a href="{% url 'masteryhub:view_mentor_profile' username=mentor.username %}" 
+                           class="btn btn-outline-primary btn-block">
+                            View Profile
+                        </a>
+                        {% else %}
+                            <button class="btn btn-secondary" disabled>Demo Profile</button>
+                        {% endif %}                       
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="testimonials py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="section-title display-4 mb-3">Why Learners Love MasteryHub</h2>
+                <p class="lead text-muted">Read what our community has to say about their learning journey</p>
+            </div>
+        </div>
+
+        <div class="row">
+            {% for testimonial in testimonials %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="testimonial-card h-100 shadow-sm rounded-lg p-4 bg-white hover-float">
+                    <div class="testimonial-header d-flex align-items-center mb-4">
+                        <img src="{{ testimonial.image.url }}" class="testimonial-avatar rounded-circle"
+                            alt="{{ testimonial.name }}" loading="lazy">
+                        <div class="ml-3">
+                            <h5 class="mb-0">{{ testimonial.name }}</h5>
+                            <p class="text-muted small mb-0">{{ testimonial.role }}</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-body">
+                        <div class="testimonial-rating text-warning mb-3">
+                            {% for i in "12345"|make_list %}
+                            <i class="fas fa-star"></i>
+                            {% endfor %}
+                        </div>
+                        <p class="testimonial-text">{{ testimonial.text }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="cta-section py-5 bg-info text-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="display-4 mb-4">Ready to Start Your Learning Journey?</h2>
+                <p class="lead mb-4">Join thousands of learners who are achieving their goals with MasteryHub</p>
+                <div class="cta-buttons">
+                    <a href="{% url 'accounts:signup' %}" class="btn btn-light btn-lg me-3 px-4">
+                        Get Started Free
+                    </a>
+                    {% get_providers as socialaccount_providers %}
+                    {% for provider in socialaccount_providers %}
+                    {% if provider.id == 'google' %}
+                    <a href="{% provider_login_url 'google' %}" class="btn btn-outline-light btn-lg px-4">
+                        <i class="fab fa-google me-2"></i> Sign up with Google
+                    </a>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<style>
+    .process-card {
+        padding: 2rem;
+        background: white;
+        border-radius: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .process-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .process-card:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .process-card:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .process-card:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .process-card:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+</style>
+{% endblock content %}
