@@ -41,18 +41,15 @@ COPY --from=builder /install /usr/local
 # Copy application source
 COPY . .
 
-# Create a non-root user for security
-RUN useradd -m -u 1000 appuser \
+# Make entrypoint executable and create a non-root user for security
+RUN chmod +x /app/entrypoint.sh \
+    && useradd -m -u 1000 appuser \
     && mkdir -p /app/staticfiles /app/media \
     && chown -R appuser:appuser /app
 
 USER appuser
 
-# Gunicorn will bind to this port; Coolify's Traefik reverse-proxy handles HTTPS
+# Gunicorn will bind to this port
 EXPOSE 8000
-
-# Health-check so Coolify knows when the container is ready
-HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
-    CMD curl -f http://localhost:8000/ || exit 1
 
 ENTRYPOINT ["/app/entrypoint.sh"]
