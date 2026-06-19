@@ -70,6 +70,8 @@ app.get("/health", (req, res) => res.json({ ok: true, version: "1.0.0", brand: "
 app.use("/widget", publicCors, express.static(path.join(__dirname, "widget"), {
   setHeaders: r => r.setHeader("Access-Control-Allow-Origin", "*"),
 }));
+app.get("/privacy", (req, res) => res.sendFile(path.join(__dirname, "landing", "privacy.html")));
+app.get("/terms",   (req, res) => res.sendFile(path.join(__dirname, "landing", "terms.html")));
 app.use(express.static(path.join(__dirname, "landing")));
 app.use("/dashboard", express.static(path.join(__dirname, "public"), { redirect: false }));
 app.get(["/dashboard", "/dashboard/*"], (req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
