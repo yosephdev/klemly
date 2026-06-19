@@ -50,6 +50,19 @@
 }
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How long does setup take?", "acceptedAnswer": { "@type": "Answer", "text": "About a minute. Create a free account, train your assistant on a URL or PDF, then drop one script tag into your site. It works on WordPress, Shopify, Webflow, or plain HTML." } },
+    { "@type": "Question", "name": "Will it make things up?", "acceptedAnswer": { "@type": "Answer", "text": "No. Klemly answers only from the content you train it on using vector search, so responses stay grounded in your knowledge. When it does not know, it escalates to a human." } },
+    { "@type": "Question", "name": "Is the free plan really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. 100 chat sessions a month, one website, and all AI features, with no credit card required." } },
+    { "@type": "Question", "name": "How is this cheaper than Intercom?", "acceptedAnswer": { "@type": "Answer", "text": "Klemly runs on GPT-4o-mini at roughly $0.0002 per chat and skips enterprise sales overhead, so it starts free where comparable platforms start at $74 to $2,500 per month." } }
+  ]
+}
+</script>
+
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -67,10 +80,11 @@ nav .container { display: flex; justify-content: space-between; align-items: cen
 .logo span { color: var(--p); }
 nav ul { display: flex; gap: 28px; list-style: none; align-items: center; }
 nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; }
-nav a:hover { color: var(--p); }
-.btn { display: inline-block; padding: 11px 22px; background: var(--p); color: #fff; border-radius: 8px; text-decoration: none; font-weight: 600; transition: transform .15s, box-shadow .15s; border: 0; cursor: pointer; font-size: 15px; }
-.btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37,99,235,.3); }
+nav a:not(.btn):hover { color: var(--p); }
+.btn { display: inline-block; padding: 11px 22px; background: var(--p); color: #fff; border-radius: 8px; text-decoration: none; font-weight: 600; transition: transform .15s, box-shadow .15s, background .15s, color .15s; border: 0; cursor: pointer; font-size: 15px; }
+.btn:hover { transform: translateY(-1px); background: var(--p-dark); color: #fff; box-shadow: 0 10px 24px rgba(37,99,235,.28); }
 .btn-outline { background: transparent; color: var(--p); border: 2px solid var(--p); padding: 9px 20px; }
+.btn-outline:hover { background: var(--p); color: #fff; }
 
 .hero { padding: 100px 0 80px; text-align: center; background: linear-gradient(180deg, #f0f7ff 0%, #fff 100%); }
 .hero .badge { display: inline-block; padding: 6px 14px; background: #dbeafe; color: var(--p-dark); border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 24px; }
@@ -132,6 +146,38 @@ footer .copy { padding-top: 24px; border-top: 1px solid #1e293b; text-align: cen
   nav ul { gap: 14px; }
   nav ul li:nth-child(-n+2) { display: none; }
 }
+
+/* Credibility strip */
+.trustbar { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--soft); }
+.trustbar .inner { display: flex; align-items: center; justify-content: center; gap: 10px 26px; flex-wrap: wrap; padding: 22px 0; text-align: center; }
+.trustbar .lead { font-weight: 700; color: var(--ink); }
+.trustbar .item { color: var(--muted); font-size: 14px; display: inline-flex; align-items: center; gap: 7px; }
+.trustbar .item b { color: var(--ink); }
+.trustbar a { color: var(--p); text-decoration: none; font-weight: 600; }
+
+/* FAQ */
+.faq { max-width: 760px; margin: 0 auto; }
+.faq details { border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px; margin-bottom: 12px; transition: border-color .15s; }
+.faq details[open] { border-color: var(--p); }
+.faq summary { list-style: none; cursor: pointer; padding: 16px 0; font-weight: 600; font-size: 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--p); font-size: 22px; font-weight: 700; line-height: 1; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq p { color: var(--muted); padding: 0 0 18px; font-size: 15px; }
+
+/* Closing CTA band */
+.cta-band { background: linear-gradient(120deg, var(--p), #7c3aed); color: #fff; text-align: center; }
+.cta-band h2 { color: #fff; }
+.cta-band p { color: rgba(255,255,255,.9); font-size: 18px; max-width: 560px; margin: 0 auto 30px; }
+.cta-band .btn-white { background: #fff; color: var(--p); }
+.cta-band .btn-white:hover { background: #f1f5f9; color: var(--p-dark); }
+.cta-band .row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.cta-band .note { margin-top: 18px; font-size: 13px; color: rgba(255,255,255,.8); }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 </style>
 </head>
 <body>
@@ -170,6 +216,17 @@ footer .copy { padding-top: 24px; border-top: 1px solid #1e293b; text-align: cen
     </div>
   </div>
 </section>
+
+<div class="trustbar">
+  <div class="container">
+    <div class="inner">
+      <span class="lead">Built by the studio behind 13 shipped SaaS products</span>
+      <span class="item">⭐ <b>Open source</b> on GitHub</span>
+      <span class="item">⚡ <b>95+</b> avg PageSpeed</span>
+      <span class="item">🇪🇺 Made in the EU by <a href="/about">yoseph.dev</a></span>
+    </div>
+  </div>
+</div>
 
 <section id="features">
   <div class="container">
@@ -258,6 +315,33 @@ footer .copy { padding-top: 24px; border-top: 1px solid #1e293b; text-align: cen
   </div>
 </section>
 
+<section id="faq">
+  <div class="container">
+    <h2>Questions, answered</h2>
+    <p class="sub">Everything you need to know before you add Klemly to your site.</p>
+    <div class="faq">
+      <details><summary>How long does setup actually take?</summary><p>About a minute. Create a free account, paste a URL or upload a PDF to train your assistant, then drop one script tag into your site. It works on WordPress, Shopify, Webflow, or plain HTML.</p></details>
+      <details><summary>Will it make things up?</summary><p>No. Klemly answers only from the content you train it on using vector search, so responses stay grounded in your knowledge. When it doesn't know, it escalates to a human instead of guessing.</p></details>
+      <details><summary>Is the free plan really free?</summary><p>Yes — 100 chat sessions a month, one website, and all AI features, with no credit card required. You only upgrade when you outgrow it.</p></details>
+      <details><summary>How is this 90% cheaper than Intercom?</summary><p>Klemly runs on GPT-4o-mini (roughly $0.0002 per chat) and skips the enterprise sales overhead. You get training, multi-language, sentiment, and human takeover starting free, where comparable platforms start at $74–$2,500/month.</p></details>
+      <details><summary>What about my data and privacy?</summary><p>Your data stays yours. Use SQLite or Postgres, self-host if you want, and rest on GDPR-ready handling with no tracking pixels and no resale. See our <a href="/privacy">Privacy Policy</a> for details.</p></details>
+      <details><summary>Can I remove the "Powered by Klemly" badge?</summary><p>Yes, white-labeling is included on the Business plan, which also adds Slack and webhook integrations and higher volume.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <h2>Add an AI that sounds like you — today</h2>
+    <p>One line of code. Trained on your content. Free for your first 100 chats every month.</p>
+    <div class="row">
+      <a href="/dashboard#signup" class="btn btn-white">Start free — no card needed</a>
+      <a href="#pricing" class="btn btn-outline" style="border-color:#fff;color:#fff">See pricing</a>
+    </div>
+    <div class="note">Setup in 60 seconds · Cancel anytime</div>
+  </div>
+</section>
+
 <footer>
   <div class="container">
     <div class="grid">
@@ -276,14 +360,26 @@ footer .copy { padding-top: 24px; border-top: 1px solid #1e293b; text-align: cen
         <li><a href="#">Status</a></li>
       </ul></div>
       <div><h4>Company</h4><ul>
-        <li><a href="#">About</a></li>
+        <li><a href="/about">About</a></li>
         <li><a href="/privacy">Privacy</a></li>
         <li><a href="/terms">Terms</a></li>
       </ul></div>
     </div>
-    <div class="copy">© 2026 Klemly &middot; Built with ☕ for indie makers</div>
+    <div class="copy">© 2026 Klemly &middot; built by <a href="https://yoseph.dev" target="_blank" rel="noopener" style="color:#94a3b8">yoseph.dev</a> &middot; <a href="/about" style="color:#94a3b8">About</a> &middot; <a href="/privacy" style="color:#94a3b8">Privacy</a> &middot; <a href="/terms" style="color:#94a3b8">Terms</a></div>
   </div>
 </footer>
+
+<!-- Subtle scroll-reveal (progressive enhancement; content stays visible if JS/IO unavailable) -->
+<script>
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var els = document.querySelectorAll("#features, #diff, #pricing, #faq, .cta-band");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+})();
+</script>
 
 <!-- Self-demo: live Klemly widget on the landing page. Replace data-key with a real one once you've signed up. -->
 <script src="/widget/klemly.js" data-key="kl_demo_landing" data-theme="blue"></script>

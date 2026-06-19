@@ -28,7 +28,10 @@
     return [BRAND_ACCENT_SPLIT[0], h("span", { class: "brand-accent" }, [BRAND_ACCENT_SPLIT[1]])];
   }
   function brandSidebar() {
-    return [BRAND_ACCENT_SPLIT[0], h("span", { class: "accent" }, [BRAND_ACCENT_SPLIT[1]])];
+    return [brandMark("brand-mark-sm"), BRAND_ACCENT_SPLIT[0], h("span", { class: "accent" }, [BRAND_ACCENT_SPLIT[1]])];
+  }
+  function brandMark(cls) {
+    return h("img", { src: "/favicon.svg", alt: "", width: "28", height: "28", class: cls || "brand-mark" });
   }
 
   function toast(msg, kind) {
@@ -138,10 +141,11 @@
         .catch(function (e) { err.textContent = e.message; err.classList.add("show"); });
     } }, [isSignup ? "Create account" : "Log in"]);
 
-    var headChildren = [isSignup ? "Welcome to " : "Welcome back to "].concat(brandHeading());
+    var logoLockup = h("div", { class: "auth-logo" }, [brandMark("auth-mark")].concat(brandHeading()));
 
     var card = h("div", { class: "auth-card" }, [
-      h("h1", null, headChildren),
+      logoLockup,
+      h("h1", null, [isSignup ? "Create your account" : "Welcome back"]),
       h("p", null, [isSignup ? "Free forever for 100 chats / month." : "Sign in to your dashboard."]),
       err,
       isSignup ? h("div", { class: "field" }, [h("label", null, ["Name"]), nameI]) : null,

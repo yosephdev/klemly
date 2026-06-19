@@ -7,6 +7,9 @@ input, textarea, select { font-family: inherit; }
 /* Auth */
 .auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #eff6ff, #fff); padding: 20px; }
 .auth-card { background: #fff; padding: 40px; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,.08); width: 100%; max-width: 420px; }
+.auth-logo { display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 22px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 22px; }
+.auth-logo .brand-accent { color: var(--p); }
+.auth-mark { width: 32px; height: 32px; display: block; }
 .auth-card h1 { font-size: 28px; margin-bottom: 6px; font-weight: 800; letter-spacing: -.5px; }
 .auth-card h1 .brand-accent { color: var(--p); }
 .auth-card p { color: var(--muted); margin-bottom: 24px; font-size: 14px; }
@@ -28,8 +31,9 @@ input, textarea, select { font-family: inherit; }
 /* Layout */
 .layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
 .sidebar { background: #fff; border-right: 1px solid var(--line); padding: 20px 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
-.sidebar .brand { padding: 0 22px 24px; font-size: 22px; font-weight: 800; letter-spacing: -.5px; }
+.sidebar .brand { padding: 0 22px 24px; font-size: 22px; font-weight: 800; letter-spacing: -.5px; display: flex; align-items: center; gap: 8px; }
 .sidebar .brand .accent { color: var(--p); }
+.sidebar .brand-mark-sm { width: 24px; height: 24px; display: block; }
 .sidebar nav { display: flex; flex-direction: column; }
 .sidebar a { padding: 11px 22px; text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px; border-left: 3px solid transparent; }
 .sidebar a:hover { background: var(--bg); color: var(--ink); }
