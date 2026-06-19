@@ -71,6 +71,9 @@
     "#klemly-win{position:fixed;bottom:96px;right:24px;width:380px;max-height:600px;background:#fff;border-radius:16px;box-shadow:0 12px 48px rgba(0,0,0,.2);display:flex;flex-direction:column;z-index:99999;overflow:hidden;transform:scale(.92) translateY(16px);opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.34,1.56,.64,1);font-family:system-ui,-apple-system,sans-serif}" +
     "#klemly-win.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}" +
     "#klemly-head{background:" + T.p + ";padding:18px;color:" + T.t + ";display:flex;align-items:center;justify-content:space-between}" +
+    "#klemly-id{display:flex;align-items:center;gap:10px}" +
+    "#klemly-ava{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.18);flex-shrink:0}" +
+    "#klemly-ava svg{width:22px;height:22px;display:block}" +
     "#klemly-head h3{margin:0;font-size:15px;font-weight:600}" +
     "#klemly-head .status{margin-top:2px;font-size:12px;opacity:.85;display:flex;align-items:center;gap:6px}" +
     "#klemly-head .dot{width:8px;height:8px;background:#22c55e;border-radius:50%}" +
@@ -113,7 +116,7 @@
   var win = document.createElement("div");
   win.id = "klemly-win";
   win.innerHTML =
-    '<div id="klemly-head"><div><h3 id="klemly-bot-name">Assistant</h3><div class="status"><span class="dot"></span><span>Online</span></div></div><button id="klemly-x" aria-label="Close">&times;</button></div>' +
+    '<div id="klemly-head"><div id="klemly-id"><span id="klemly-ava"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="klemly-kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path fill="url(#klemly-kg)" d="M104 48h304c30.928 0 56 25.072 56 56v208c0 30.928-25.072 56-56 56H214.6l-88.2 79.4c-10.3 9.3-26.8 2-26.8-11.9V368h-.6c-30.928 0-56-25.072-56-56V104c0-30.928 25.072-56 56-56z"/><path fill="#fff" d="M178 132h45v68l62-68h56l-74.5 81L344 294h-58l-47-64-16 17.5V294h-45z"/></svg></span><div><h3 id="klemly-bot-name">Assistant</h3><div class="status"><span class="dot"></span><span>Online</span></div></div></div><button id="klemly-x" aria-label="Close">&times;</button></div>' +
     '<div id="klemly-msgs"></div>' +
     '<div id="klemly-esc" style="display:none">' + L.esc + '</div>' +
     '<div id="klemly-lead"><h4>' + L.before + '</h4><p>We would love to know who we are chatting with.</p>' +
