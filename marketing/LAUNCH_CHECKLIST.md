@@ -9,7 +9,7 @@
 - [ ] Record 30-second demo video (see VIDEO_SCRIPT.md)
 - [ ] Set up status page at status.klemly.com
 - [ ] Create Twitter/X account @klemlyhq
-- [ ] Set up Discord or Slack community
+- [ ] Set up Discord community
 
 ## T-3 days
 - [ ] Email beta users with launch date
