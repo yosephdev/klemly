@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docs — Get started with Klemly</title>
+<meta name="description" content="Get started with Klemly in minutes: create an account, train your assistant on your content, and embed the AI chat widget with one line of code.">
+<link rel="canonical" href="https://klemly.com/docs">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Klemly Docs — get started in minutes">
+<meta property="og:description" content="Install, train, and customize the Klemly AI chat widget.">
+<meta property="og:url" content="https://klemly.com/docs">
+<meta property="og:image" content="https://klemly.com/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<style>
+:root { --p:#2563eb; --p-dark:#1e40af; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --soft:#f8fafc; --bg:#fff; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; color:var(--ink); line-height:1.7; background:var(--bg); -webkit-font-smoothing:antialiased; }
+.container { max-width:900px; margin:0 auto; padding:0 24px; }
+a { color:var(--p); }
+nav { padding:18px 0; border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,.95); backdrop-filter:blur(10px); z-index:100; }
+nav .container { max-width:1140px; display:flex; justify-content:space-between; align-items:center; }
+.logo { font-weight:800; font-size:22px; color:var(--ink); text-decoration:none; display:inline-flex; align-items:center; gap:9px; }
+.logo .mark { width:28px; height:28px; display:block; }
+.logo span { color:var(--p); }
+nav .links a { color:var(--ink); text-decoration:none; font-weight:500; font-size:15px; margin-left:24px; }
+nav .links a:hover { color:var(--p); }
+.doc { padding:56px 0 80px; }
+.doc h1 { font-size:40px; letter-spacing:-1.2px; margin-bottom:10px; }
+.doc .lede { color:var(--muted); font-size:18px; margin-bottom:14px; }
+.toc { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin:30px 0 40px; }
+.toc strong { display:block; font-size:13px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); margin-bottom:10px; }
+.toc ol { margin-left:18px; }
+.toc a { color:#334155; text-decoration:none; font-size:15px; line-height:2; }
+.toc a:hover { color:var(--p); }
+.doc h2 { font-size:24px; margin:40px 0 12px; letter-spacing:-.4px; padding-top:8px; }
+.doc h3 { font-size:17px; margin:24px 0 6px; }
+.doc p { margin-bottom:14px; color:#334155; }
+.doc ul, .doc ol.steps { margin:0 0 16px 22px; color:#334155; }
+.doc li { margin-bottom:8px; }
+.step-num { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--p); color:#fff; font-size:13px; font-weight:700; margin-right:8px; }
+pre { background:#0f172a; color:#e2e8f0; border-radius:12px; padding:18px 20px; overflow-x:auto; font-size:14px; line-height:1.6; margin:6px 0 18px; }
+pre code { font-family:"SF Mono",Menlo,Consolas,monospace; }
+.tok-tag { color:#93c5fd; } .tok-attr { color:#fde68a; } .tok-str { color:#86efac; }
+code.inline { background:#f1f5f9; padding:2px 6px; border-radius:5px; font-size:.92em; font-family:"SF Mono",Menlo,Consolas,monospace; }
+table { width:100%; border-collapse:collapse; margin:6px 0 22px; font-size:14px; }
+th, td { text-align:left; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { background:var(--soft); font-weight:700; }
+td code { background:#f1f5f9; padding:2px 6px; border-radius:5px; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:13px; }
+.callout { background:#eff6ff; border:1px solid #dbeafe; color:#1e40af; border-radius:10px; padding:14px 16px; font-size:14px; margin:18px 0; }
+.next { display:flex; gap:14px; flex-wrap:wrap; margin-top:36px; }
+.btn { display:inline-block; padding:11px 22px; background:var(--p); color:#fff; border-radius:8px; text-decoration:none; font-weight:600; font-size:15px; transition:transform .15s, background .15s, box-shadow .15s; }
+.btn:hover { transform:translateY(-1px); background:var(--p-dark); box-shadow:0 10px 24px rgba(37,99,235,.28); }
+.btn-outline { background:transparent; color:var(--p); border:2px solid var(--p); padding:9px 20px; }
+.btn-outline:hover { background:var(--p); color:#fff; }
+footer { background:#0f172a; color:#cbd5e1; padding:40px 0; margin-top:30px; }
+footer .container { max-width:1140px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+footer .logo { color:#fff; font-size:20px; }
+footer .copy { font-size:13px; color:#64748b; }
+footer .copy a { color:#94a3b8; text-decoration:none; }
+@media(max-width:560px){ footer .container{flex-direction:column;align-items:flex-start;} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="/" class="logo"><img class="mark" src="/favicon.svg" alt="" width="28" height="28">Klem<span>ly</span></a>
+    <div class="links"><a href="/#features">Features</a><a href="/#pricing">Pricing</a><a href="/dashboard">Sign in</a></div>
+  </div>
+</nav>
+
+<main class="doc">
+  <div class="container">
+    <h1>Get started with Klemly</h1>
+    <p class="lede">Add a trained AI chat widget to any website in about a minute. No framework, no build step — one script tag.</p>
+
+    <div class="toc">
+      <strong>On this page</strong>
+      <ol>
+        <li><a href="#quickstart">Quick start</a></li>
+        <li><a href="#train">Train your assistant</a></li>
+        <li><a href="#embed">Embed the widget</a></li>
+        <li><a href="#options">Embed options</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#customize">Customize name, greeting &amp; lead capture</a></li>
+        <li><a href="#takeover">Human takeover &amp; notifications</a></li>
+        <li><a href="#selfhost">Self-hosting</a></li>
+        <li><a href="#help">Get help</a></li>
+      </ol>
+    </div>
+
+    <h2 id="quickstart">Quick start</h2>
+    <p>Three steps from zero to a live assistant:</p>
+    <ol class="steps">
+      <li><span class="step-num">1</span><strong>Create a free account</strong> at <a href="/dashboard#signup">the dashboard</a> — no credit card needed.</li>
+      <li><span class="step-num">2</span><strong>Train</strong> your assistant on a URL, PDF, or pasted text.</li>
+      <li><span class="step-num">3</span><strong>Embed</strong> the one-line script on your site, using the API key from your dashboard.</li>
+    </ol>
+
+    <h2 id="train">Train your assistant</h2>
+    <p>Klemly answers only from the content you give it, so responses stay grounded in your own knowledge. From <strong>Dashboard → Training</strong>, add sources in any combination:</p>
+    <ul>
+      <li><strong>URL</strong> — paste a page address and Klemly crawls and indexes its text.</li>
+      <li><strong>PDF</strong> — upload a document (guides, manuals, FAQs).</li>
+      <li><strong>Text</strong> — paste content directly.</li>
+    </ul>
+    <p>Each source is split and converted into vector embeddings used for retrieval at chat time. Add or remove sources anytime; changes take effect immediately.</p>
+
+    <h2 id="embed">Embed the widget</h2>
+    <p>Grab your website's API key from <strong>Dashboard → Websites</strong>, then drop this snippet just before the closing <code class="inline">&lt;/body&gt;</code> tag on any page:</p>
+    <pre><code>&lt;<span class="tok-tag">script</span>
+  <span class="tok-attr">src</span>=<span class="tok-str">"https://klemly.com/widget/klemly.js"</span>
+  <span class="tok-attr">data-key</span>=<span class="tok-str">"kl_your_api_key"</span>
+  <span class="tok-attr">data-theme</span>=<span class="tok-str">"blue"</span>&gt;&lt;/<span class="tok-tag">script</span>&gt;</code></pre>
+    <p>It works anywhere you can paste HTML — WordPress, Shopify, Webflow, Framer, or plain HTML.</p>
+
+    <h2 id="options">Embed options</h2>
+    <p>Configure the widget with <code class="inline">data-</code> attributes on the script tag:</p>
+    <table>
+      <tr><th>Attribute</th><th>Required</th><th>Description</th></tr>
+      <tr><td><code>data-key</code></td><td>Yes</td><td>Your website's public API key (starts with <code>kl_</code>).</td></tr>
+      <tr><td><code>data-theme</code></td><td>No</td><td>Color theme. Defaults to <code>blue</code>. See themes below.</td></tr>
+      <tr><td><code>data-api</code></td><td>No</td><td>Custom API origin. Only needed if you self-host the backend on your own domain.</td></tr>
+    </table>
+    <p>Bot name, greeting, lead capture, and the badge are configured per website in the dashboard (see below), so the snippet stays a clean one-liner.</p>
+
+    <h2 id="themes">Themes</h2>
+    <p>Set <code class="inline">data-theme</code> to match your brand. Built-in themes include:</p>
+    <ul>
+      <li><code class="inline">blue</code> — the default</li>
+      <li><code class="inline">dark</code> — slate/near-black header</li>
+      <li><code class="inline">pink</code></li>
+      <li><code class="inline">slate</code></li>
+    </ul>
+    <p>More palettes are available in the dashboard's widget settings, where you can preview each one live.</p>
+
+    <h2 id="customize">Customize name, greeting &amp; lead capture</h2>
+    <p>From <strong>Dashboard → Websites → (your site) → Settings</strong> you can set:</p>
+    <ul>
+      <li><strong>Bot name</strong> — what the assistant calls itself in the header.</li>
+      <li><strong>Greeting</strong> — the first message a visitor sees.</li>
+      <li><strong>Lead capture</strong> — require a name and email before chatting; export captured leads to CSV.</li>
+      <li><strong>Badge</strong> — show or hide the "Powered by Klemly" badge (hiding requires the Business plan).</li>
+    </ul>
+
+    <h2 id="takeover">Human takeover &amp; notifications</h2>
+    <p>When the assistant can't answer or a visitor asks for a person, Klemly escalates instead of guessing. Connect email (SMTP) or a Slack webhook in your settings to get notified, then reply to the visitor directly from <strong>Dashboard → Conversations</strong>.</p>
+    <div class="callout">Sentiment scoring flags frustrated visitors in the dashboard in real time, so you can step in before a conversation goes sideways.</div>
+
+    <h2 id="selfhost">Self-hosting</h2>
+    <p>Klemly is open source. You can run it on your own infrastructure — SQLite by default, or Postgres for scale — and point the widget at your instance with <code class="inline">data-api</code>. See the <a href="https://github.com/yosephdev/klemly#readme" target="_blank" rel="noopener">README on GitHub</a> for environment variables and deployment options (Railway, Fly.io, Docker).</p>
+
+    <h2 id="help">Get help</h2>
+    <p>Questions or issues? Open an issue on <a href="https://github.com/yosephdev/klemly" target="_blank" rel="noopener">GitHub</a> or email <a href="mailto:support@klemly.com">support@klemly.com</a>.</p>
+
+    <div class="next">
+      <a href="/dashboard#signup" class="btn">Start free — no card needed</a>
+      <a href="/#pricing" class="btn btn-outline">See pricing</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="logo"><img src="/favicon.svg" alt="" width="26" height="26">Klem<span style="color:#60a5fa">ly</span></div>
+    <div class="copy">© 2026 Klemly · built by <a href="https://yoseph.dev" target="_blank" rel="noopener">yoseph.dev</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
