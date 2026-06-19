@@ -71,7 +71,7 @@ app.use("/widget", publicCors, express.static(path.join(__dirname, "widget"), {
   setHeaders: r => r.setHeader("Access-Control-Allow-Origin", "*"),
 }));
 app.use(express.static(path.join(__dirname, "landing")));
-app.use("/dashboard", express.static(path.join(__dirname, "public")));
+app.use("/dashboard", express.static(path.join(__dirname, "public"), { redirect: false }));
 app.get(["/dashboard", "/dashboard/*"], (req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 
 const PORT = process.env.PORT || 3000;

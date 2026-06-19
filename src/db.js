@@ -1,4 +1,5 @@
 const Database = require("better-sqlite3");
+const fs = require("fs");
 const path = require("path");
 
 const DB_PATH = process.env.DB_PATH || "./klemly.db";
@@ -6,12 +7,20 @@ let db;
 
 function getDb() {
   if (!db) {
-    db = new Database(path.resolve(DB_PATH));
+    db = new Database(resolveDbPath());
     db.pragma("journal_mode = WAL");
     db.pragma("foreign_keys = ON");
     initSchema(db);
   }
   return db;
+}
+
+function resolveDbPath() {
+  if (DB_PATH === ":memory:") return DB_PATH;
+
+  const resolvedPath = path.resolve(DB_PATH);
+  fs.mkdirSync(path.dirname(resolvedPath), { recursive: true });
+  return resolvedPath;
 }
 
 function initSchema(db) {

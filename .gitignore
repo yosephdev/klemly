@@ -11,6 +11,8 @@ uploads/
 *.log
 .vscode/
 .idea/
+.growth_agent_backup/
+**/.growth_agent_backup/
 coverage/
 dist/
 build/
