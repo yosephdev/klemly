@@ -2,13 +2,13 @@
 
 ## T-7 days
 - [x] Buy domain (klemly.com)
-- [ ] Set up landing page at klemly.com
+- [x] Set up landing page at klemly.com
 - [ ] Test full signup → train → embed flow end-to-end
 - [ ] Set up Stripe products (Pro $19/mo, Business $49/mo)
 - [ ] Write 3 demo websites with the widget live
 - [ ] Record 30-second demo video (see VIDEO_SCRIPT.md)
 - [ ] Set up status page at status.klemly.com
-- [ ] Create Twitter/X account @klemlyhq
+- [X] Create Twitter/X account @klemlyhq
 - [ ] Set up Discord community
 
 ## T-3 days
