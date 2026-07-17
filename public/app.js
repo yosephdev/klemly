@@ -200,10 +200,14 @@
   // ===== Pages =====
   function pageDashboard() {
     var statsBox = h("div", { class: "grid-stats" });
+    var setupBox = h("div", { class: "card setup-card" }, [
+      h("h2", null, ["Launch checklist"]),
+      h("div", null, ["Loading setup status..."])
+    ]);
     var recent   = h("div", { class: "card" }, [h("h2", null, ["Recent conversations"]), h("div", null, ["Loading..."])]);
 
-    Promise.all([api("/conversations/stats"), api("/conversations?page=1")]).then(function (r) {
-      var s = r[0], convos = r[1];
+    Promise.all([api("/conversations/stats"), api("/conversations?page=1"), api("/websites")]).then(function (r) {
+      var s = r[0], convos = r[1], sites = r[2];
       statsBox.innerHTML = "";
       [
         ["Total conversations", s.total || 0],
@@ -222,13 +226,75 @@
       recent.appendChild(h("h2", null, ["Recent conversations"]));
       if (!convos.length) recent.appendChild(h("div", { class: "empty" }, [h("div", { class: "emoji" }, ["💬"]), "No chats yet. Add a website to get started."]));
       else recent.appendChild(renderConvoTable(convos.slice(0, 8)));
+
+      renderSetupChecklist(setupBox, sites, convos.length);
     }).catch(function (e) { toast(e.message, "err"); });
 
     return layout(h("div", null, [
       h("div", { class: "page-head" }, [h("div", null, [h("h1", null, ["Hi " + user.name.split(" ")[0] + " 👋"]), h("p", null, ["Here is what is happening across your sites."])])]),
       statsBox,
+      setupBox,
       recent
     ]), "dashboard");
+  }
+
+  function renderSetupChecklist(box, sites, convoCount) {
+    var firstSite = sites[0];
+    var hasWebsite = sites.length > 0;
+
+    if (!hasWebsite) {
+      fillSetupChecklist(box, [
+        setupStep(true, "Create your first website", "Give Klemly a site name and domain so it can create a widget key.", "Add website", function () { navigate("websites"); }),
+        setupStep(false, "Train the AI", "Add a URL, PDF, or plain text so answers stay grounded in your content.", "Open training", function () { navigate("training"); }),
+        setupStep(false, "Install the widget", "Paste one script tag before </body> on your website.", "Get embed code", function () { navigate("websites"); }),
+        setupStep(convoCount > 0, "Review conversations", "Watch leads, sentiment, and handoff requests as chats come in.", "View inbox", function () { navigate("convos"); })
+      ]);
+      return;
+    }
+
+    api("/training/" + firstSite.id + "/sources").then(function (sources) {
+      var trainedChunks = sources.reduce(function (sum, row) { return sum + (row.chunks || 0); }, 0);
+      var embed = '<script src="' + location.origin + '/widget/klemly.js" data-key="' + firstSite.api_key + '" data-theme="' + (firstSite.widget_config.theme || "blue") + '"><\/script>';
+      fillSetupChecklist(box, [
+        setupStep(true, "Website created", firstSite.name + " is ready for its own widget and knowledge base.", "Manage", function () { navigate("websites"); }),
+        setupStep(trainedChunks > 0, "Train the AI", trainedChunks ? trainedChunks + " content chunks indexed." : "Add a URL, PDF, or plain text before sending real visitors.", "Train now", function () { navigate("training"); }),
+        setupStep(trainedChunks > 0, "Install the widget", "Copy the script tag and paste it before </body> on " + firstSite.domain + ".", "Copy embed", function () {
+          navigator.clipboard.writeText(embed);
+          toast("Embed code copied");
+        }),
+        setupStep(convoCount > 0, "Review conversations", convoCount ? convoCount + " conversation" + (convoCount === 1 ? "" : "s") + " captured." : "Your inbox will light up once the widget is live.", "View inbox", function () { navigate("convos"); })
+      ]);
+    }).catch(function () {
+      fillSetupChecklist(box, [
+        setupStep(true, "Website created", firstSite.name + " is ready.", "Manage", function () { navigate("websites"); }),
+        setupStep(false, "Train the AI", "Add your first source so answers stay grounded.", "Open training", function () { navigate("training"); }),
+        setupStep(false, "Install the widget", "Copy the embed code from Websites.", "Get embed code", function () { navigate("websites"); }),
+        setupStep(convoCount > 0, "Review conversations", "Watch leads, sentiment, and handoff requests.", "View inbox", function () { navigate("convos"); })
+      ]);
+    });
+  }
+
+  function fillSetupChecklist(box, steps) {
+    box.innerHTML = "";
+    box.appendChild(h("div", { class: "setup-head" }, [
+      h("div", null, [
+        h("h2", null, ["Launch checklist"]),
+        h("p", null, ["A guided path from empty account to a live, trained support widget."])
+      ]),
+      h("button", { class: "btn btn-outline btn-sm", onclick: function () { navigate("websites"); } }, ["Manage sites"])
+    ]));
+    box.appendChild(h("div", { class: "setup-steps" }, steps));
+  }
+
+  function setupStep(done, title, body, actionLabel, action) {
+    return h("div", { class: "setup-step" + (done ? " done" : "") }, [
+      h("div", { class: "setup-check" }, [done ? "✓" : ""]),
+      h("div", { class: "setup-copy" }, [
+        h("h3", null, [title]),
+        h("p", null, [body])
+      ]),
+      h("button", { class: "btn btn-ghost btn-sm", onclick: action }, [actionLabel])
+    ]);
   }
 
   function planLimit() {

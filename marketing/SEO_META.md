@@ -1,6 +1,7 @@
 # Klemly SEO Meta Tags & Strategy
 
 ## Primary keywords (rank target)
+
 1. **ai chatbot for website** — high intent, 14k searches/mo, KD 38
 2. **intercom alternative** — high intent, 8.1k searches/mo, KD 42
 3. **website chat widget** — medium intent, 22k searches/mo, KD 51
@@ -61,12 +62,14 @@
 ## Content strategy (publish weekly for 12 weeks)
 
 ### Comparison pages (highest conversion intent)
+
 - `/vs/intercom` — "Klemly vs Intercom: side-by-side feature comparison"
 - `/vs/drift` — "Klemly vs Drift: which is right for SMBs?"
 - `/vs/tidio` — "Klemly vs Tidio: pricing, features, performance"
 - `/vs/crisp` — "Klemly vs Crisp: the honest comparison"
 
 ### Programmatic landing (one per integration)
+
 - `/integrate/wordpress`
 - `/integrate/shopify`
 - `/integrate/webflow`
@@ -74,6 +77,7 @@
 - `/integrate/wix`
 
 ### Blog posts (long-form, SEO)
+
 1. "How to add an AI chatbot to any website in 60 seconds"
 2. "The real cost of Intercom in 2026 (with screenshots)"
 3. "Train a chatbot on a PDF in 4 clicks (no code)"
@@ -81,6 +85,7 @@
 5. "13 languages, zero config: how Klemly auto-detects browser language"
 
 ## Backlink targets (first 30 days)
+
 - Indie Hackers product page
 - Product Hunt page
 - Tools sections of: Smashing Magazine, CSS Tricks, JAMstack.org
@@ -88,6 +93,7 @@
 - Open-source widget repo (GitHub) — gets organic dev backlinks
 
 ## Technical SEO
+
 - Lighthouse score target: 95+ on every page
 - Sitemap.xml + robots.txt
 - Server-side render the landing page (no JS framework)
