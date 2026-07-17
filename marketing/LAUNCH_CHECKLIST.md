@@ -19,7 +19,7 @@
 - [ ] Prepare Hacker News "Show HN" post
 - [ ] Draft Reddit posts (different angle per subreddit)
 - [ ] Create launch tweet thread (5–7 tweets)
-- [ ] Reach out to 20 indie hacker friends to upvote
+- [ ] Send preview to 20 indie hacker friends for feedback and bug reports
 
 ## Launch day (Tuesday)
 
@@ -29,6 +29,7 @@
 **Tagline:** "One line of code. Trains on your content. 13 languages. Free forever."
 **First comment:** founder story + demo GIF + launch deal
 **Post:** 12:01 AM PST sharp
+**Reminder:** ask for feedback, not upvotes. Share the launch link honestly and let people decide.
 
 ### Hacker News
 
@@ -42,6 +43,7 @@
 - Link to live demo
 - Asking for feedback
 **Time to post:** 8:00 AM PST (after PH launch)
+**Reminder:** do not ask for HN upvotes or comments. Reply thoughtfully and be ready for technical criticism.
 
 ### Reddit
 
