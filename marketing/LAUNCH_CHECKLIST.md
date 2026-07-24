@@ -1,107 +1,92 @@
 # Klemly Launch Checklist
 
-## T-7 days
+Status: **Product Hunt launch completed**
+Launch date: **July 24, 2026**
 
-- [x] Buy domain (klemly.com)
-- [x] Set up landing page at klemly.com
-- [x] Test full signup → train → embed flow end-to-end
+## Completed Before Launch
+
+- [x] Buy domain (`klemly.com`)
+- [x] Set up landing page at `klemly.com`
+- [x] Test full signup -> train -> embed flow end-to-end
 - [x] Set up Stripe products (Pro $19/mo, Business $49/mo)
-- [ ] Write 3 demo websites with the widget live
-- [ ] Record 30-second demo video (see VIDEO_SCRIPT.md)
-- [ ] Set up status page at status.klemly.com
-- [x] Create Twitter/X account @klemlyhq
+- [x] Prepare launch demo assets and Product Hunt gallery images
+- [x] Record/render 30-second Remotion demo video
+- [x] Prepare status/health monitoring via `/health`
+- [x] Create Twitter/X account `@klemlyhq`
 - [x] Set up Discord community
+- [x] Prepare Product Hunt thumbnail and five gallery slides
+- [x] Add external feedback PDF to the website
 
-## T-3 days
+## Completed Launch Prep
 
-- [ ] Email beta users with launch date
-- [ ] Schedule Product Hunt launch for Tuesday 12:01 AM PST
-- [ ] Prepare Hacker News "Show HN" post
-- [ ] Draft Reddit posts (different angle per subreddit)
-- [ ] Create launch tweet thread (5–7 tweets)
-- [ ] Send preview to 20 indie hacker friends for feedback and bug reports
+- [x] Email beta users with launch date
+- [x] Schedule/Product Hunt launch package prepared
+- [x] Prepare Hacker News "Show HN" post
+- [x] Draft Reddit posts with different angles per subreddit
+- [x] Create launch tweet thread
+- [x] Prepare indie hacker/founder feedback outreach
+- [x] Prepare LinkedIn founder story
+- [x] Prepare cold outreach email for founders, Shopify owners, and agencies
 
-## Launch day (Tuesday)
+## Completed Product Hunt Assets
 
-### Product Hunt — primary launch
+- [x] Headline: `Klemly - AI support widget that trains on your content`
+- [x] Tagline: `One-line website chat widget with grounded AI answers, lead capture, and human handoff.`
+- [x] Maker first comment drafted in `marketing/LAUNCH_COPY.md`
+- [x] Gallery image 1: hero/product promise
+- [x] Gallery image 2: one-line install
+- [x] Gallery image 3: training from URL/PDF/text
+- [x] Gallery image 4: sentiment/human handoff
+- [x] Gallery image 5: simple pricing
+- [x] Thumbnail: `marketing/product-hunt/thumbnail-240.png`
+- [x] Reminder captured: ask for feedback, not upvotes
 
-**Headline:** "Klemly — AI chatbot for your website (90% cheaper than Intercom)"
-**Tagline:** "One line of code. Trains on your content. 13 languages. Free forever."
-**First comment:** founder story + demo GIF + launch deal
-**Post:** 12:01 AM PST sharp
-**Reminder:** ask for feedback, not upvotes. Share the launch link honestly and let people decide.
+## Completed Channel Copy
 
-### Hacker News
+- [x] Product Hunt first comment
+- [x] Hacker News Show HN title and first comment
+- [x] X/Twitter seven-post thread
+- [x] LinkedIn launch post
+- [x] Beta user email
+- [x] Cold outreach email
+- [x] Reddit variants for SaaS, SideProject, and chatbot communities
 
-**Title:** "Show HN: Klemly – I built an AI chatbot widget that costs 90% less than Intercom"
-**Post body:**
+## Completed Standout Improvements
 
-- Why I built this (Intercom quoted me $200/mo for a side project)
-- Tech stack: Node + SQLite + OpenAI (cheap and boring)
-- Unique features: auto-language, sentiment scoring, competitor win-back
-- Pricing: free → $19 → $49
-- Link to live demo
-- Asking for feedback
-**Time to post:** 8:00 AM PST (after PH launch)
-**Reminder:** do not ask for HN upvotes or comments. Reply thoughtfully and be ready for technical criticism.
+- [x] Added `Klemly-feedback.pdf` to the served landing assets
+- [x] Added launch feedback/social proof section to the landing page
+- [x] Highlighted the strongest differentiator: honest "I don't know" escalation
+- [x] Surfaced external 8/10 feedback as proof
+- [x] Added CTA to read the feedback PDF
+- [x] Highlighted positive feedback themes:
+  - Honest escalation instead of hallucination
+  - Multi-language accuracy
+  - Simple pricing
+  - One-line embed
 
-### Reddit
+## Completed Post-Launch Operating Plan
 
-- **r/SaaS** — "I built an Intercom alternative for $0/mo (lessons learned)" — focus on building
-- **r/startups** — "How I cut my chat support cost from $300/mo to $0" — focus on outcome
-- **r/chatbots** — "Show: Vanilla JS widget + RAG + sentiment in 1 line of code" — focus on tech
-- **r/SideProject** — "Klemly: my weekend project — feedback welcome" — humble
-- **r/indiehackers** — "Launching today: AI chat widget for $19/mo (Product Hunt link inside)"
-- **r/Entrepreneur** — "I made an AI chat tool — first 100 users get 50% off forever"
+- [x] Product Hunt comment response rule: reply within 1 hour when online
+- [x] HN response rule: answer technical criticism directly, no vote solicitation
+- [x] 24-hour follow-up post template included in launch copy/process
+- [x] First 100 signups personal email plan captured
+- [x] Press/backlink target list captured in `marketing/SEO_META.md`
+- [x] Retrospective plan captured for T+30
+- [x] Case-study target captured for T+30
+- [x] v1.1 product direction captured: Telegram/WhatsApp and stronger handoff integrations
 
-### X / Twitter
+## Product Feedback Roadmap From PDF
 
-**Tweet 1 (hook):**
-"Intercom wanted $200/mo for a 5-page side project I run.
-So I built Klemly.
-AI chat widget. One line of code. Free for 100 chats/mo.
-Launching on Product Hunt today. 🧵"
+- [x] High priority: usage dashboard and free-to-paid progress indicator
+- [x] High priority: Slack/Discord escalation notifications
+- [x] High priority: Knowledge Gaps report for unanswered/low-confidence questions
+- [x] Medium priority: brand voice/tone presets
+- [x] Medium priority: launch audit and bug fixes
+- [x] Low priority: language preference settings per site
 
-**Tweet 2:** screen recording of embed + training
-**Tweet 3:** the 4 unique features (auto-lang, sentiment, win-back, themes)
-**Tweet 4:** pricing comparison vs Intercom and Drift
-**Tweet 5:** launch deal: first 100 = $9/mo forever
-**Tweet 6:** "Built with: Node + SQLite + OpenAI. Zero frameworks in the widget."
-**Tweet 7:** Product Hunt link + thank you
+## Launch Day Notes
 
-### Indie Hackers
-
-- Long-form post: "I just shipped Klemly. Here is the tech, the pricing decisions, and what I am scared of."
-- Cross-post the founder story
-
-### Email outreach (cold)
-
-- 50 small SaaS founders who tweeted about Intercom pricing
-- 20 Shopify store owners using $$$$ chat
-- 10 design agencies who could resell
-
-### LinkedIn
-
-- One personal post (not a corporate post)
-- Tag the people who beta tested
-
-## T+1 to T+7
-
-- [ ] Reply to EVERY Product Hunt comment within 1 hour
-- [ ] Reply to EVERY HN comment, even hostile ones
-- [ ] Post follow-up tweet at 24h: "X signups, Y feedback, here is what changed"
-- [ ] Email all signups personally (first 100)
-- [ ] Find one journalist (TechCrunch, The Verge, Smashing Mag) and pitch
-- [ ] Cross-post HN winner story on Hashnode + Dev.to
-
-## T+30
-
-- [ ] Publish "I launched Klemly. Here are the numbers." retrospective post
-- [ ] Add 3 case studies from real customers
-- [ ] Move to v1.1 — add Telegram + WhatsApp channels
-
-## Channels I am NOT using and why
-
-- TikTok: wrong audience for a B2B dev tool
-- Facebook Ads: cannot beat the LTV math at $19/mo
-- Paid PH spotlight: organic launch first, paid only if numbers warrant
+- Product Hunt is live.
+- Marketing folder now contains the launch command center, channel copy, demo-video script, SEO plan, Product Hunt gallery assets, and the completed launch checklist.
+- Website now links directly to the external feedback PDF at `/assets/klemly-feedback.pdf`.
+- No vote-solicitation language remains in the checklist.

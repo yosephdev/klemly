@@ -155,6 +155,20 @@ footer .copy { padding-top: 24px; border-top: 1px solid #1e293b; text-align: cen
 .trustbar .item b { color: var(--ink); }
 .trustbar a { color: var(--p); text-decoration: none; font-weight: 600; }
 
+/* Launch proof */
+.launch-proof { background: #fff; }
+.proof-grid { display: grid; grid-template-columns: 1fr 420px; gap: 54px; align-items: center; }
+.proof-grid h2 { text-align: left; max-width: 620px; }
+.proof-copy { color: var(--muted); font-size: 18px; max-width: 600px; margin: 0 0 26px; }
+.proof-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.proof-card { border: 1px solid var(--line); border-radius: 16px; padding: 32px; box-shadow: 0 24px 60px rgba(15,23,42,.10); background: linear-gradient(180deg, #fff 0%, #f8fafc 100%); }
+.proof-card .score { font-size: 64px; font-weight: 900; letter-spacing: -2px; color: var(--p); line-height: 1; margin-bottom: 14px; }
+.proof-card .score span { font-size: 26px; color: var(--muted); letter-spacing: 0; }
+.proof-card p { color: var(--ink); font-size: 17px; font-weight: 650; margin-bottom: 22px; }
+.proof-list { display: grid; gap: 10px; }
+.proof-list span { color: var(--muted); font-size: 14px; }
+@media (max-width: 860px) { .proof-grid { grid-template-columns: 1fr; } .proof-grid h2 { text-align: center; } .proof-copy { text-align: center; margin-left: auto; margin-right: auto; } .proof-actions { justify-content: center; } }
+
 /* FAQ */
 .faq { max-width: 760px; margin: 0 auto; }
 .faq details { border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px; margin-bottom: 12px; transition: border-color .15s; }
@@ -223,7 +237,7 @@ footer .copy { padding-top: 24px; border-top: 1px solid #1e293b; text-align: cen
 
 <section class="hero">
   <div class="container">
-    <div class="badge">New: GPT-4o-mini + 13 languages built in</div>
+    <div class="badge">Now launched on Product Hunt - validated 8/10 by external feedback</div>
     <h1>AI chatbot that actually sounds like <span class="grad">your brand</span> &mdash; for 90% less than Intercom.</h1>
     <p>One line of JavaScript. Train on your URLs, PDFs, or text. Capture leads, escalate to humans, detect frustration. Free forever for 100 chats a month.</p>
     <div class="cta">
@@ -264,10 +278,37 @@ footer .copy { padding-top: 24px; border-top: 1px solid #1e293b; text-align: cen
       <span class="lead">Built by the studio behind 13 shipped SaaS products</span>
       <span class="item">⭐ <b>Open source</b> on GitHub</span>
       <span class="item">⚡ <b>95+</b> avg PageSpeed</span>
+      <span class="item">📋 <b>8/10</b> external launch feedback</span>
       <span class="item">🇪🇺 Made in the EU by <a href="/about">yoseph.dev</a></span>
     </div>
   </div>
 </div>
+
+<section id="launch-proof" class="launch-proof">
+  <div class="container">
+    <div class="proof-grid">
+      <div>
+        <div class="badge">Fresh from launch feedback</div>
+        <h2>Honest AI is the feature users noticed first.</h2>
+        <p class="proof-copy">Early feedback called out Klemly's biggest differentiator: it admits uncertainty and escalates instead of hallucinating answers.</p>
+        <div class="proof-actions">
+          <a href="/assets/klemly-feedback.pdf" class="btn" target="_blank" rel="noopener">Read feedback PDF</a>
+          <a href="/dashboard#signup" class="btn btn-outline">Try the launch build</a>
+        </div>
+      </div>
+      <div class="proof-card">
+        <div class="score">8<span>/10</span></div>
+        <p>"Simple, affordable support widgets with real human handoff solve an exact problem for bootstrapped founders."</p>
+        <div class="proof-list">
+          <span>✓ Honest "I don't know" escalation</span>
+          <span>✓ Accurate multilingual answers</span>
+          <span>✓ Simple pricing that feels fair</span>
+          <span>✓ One-line embed setup</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="how">
   <div class="container">
@@ -426,7 +467,7 @@ footer .copy { padding-top: 24px; border-top: 1px solid #1e293b; text-align: cen
 <script>
 (function () {
   if (!("IntersectionObserver" in window)) return;
-  var els = document.querySelectorAll("#how, #features, #diff, #pricing, #faq, .cta-band");
+  var els = document.querySelectorAll("#how, #launch-proof, #features, #diff, #pricing, #faq, .cta-band");
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
