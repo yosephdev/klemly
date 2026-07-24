@@ -28,7 +28,10 @@
     return [BRAND_ACCENT_SPLIT[0], h("span", { class: "brand-accent" }, [BRAND_ACCENT_SPLIT[1]])];
   }
   function brandSidebar() {
-    return [brandMark("brand-mark-sm"), BRAND_ACCENT_SPLIT[0], h("span", { class: "accent" }, [BRAND_ACCENT_SPLIT[1]])];
+    return [
+      brandMark("brand-mark-sm"),
+      h("span", { class: "brand-word" }, [BRAND_ACCENT_SPLIT[0], h("span", { class: "accent" }, [BRAND_ACCENT_SPLIT[1]])])
+    ];
   }
   function brandMark(cls) {
     return h("img", { src: "/favicon.svg", alt: "", width: "28", height: "28", class: cls || "brand-mark" });
@@ -166,14 +169,14 @@
     var nav = h("div", { class: "sidebar" }, [
       h("div", { class: "brand" }, brandSidebar()),
       h("nav", null, [
-        navLink("dashboard", "📊 Dashboard", active),
-        navLink("insights",  "🧭 Insights",  active),
-        navLink("websites",  "🌐 Websites",  active),
-        navLink("training",  "🧠 Training",  active),
-        navLink("convos",    "💬 Conversations", active),
-        navLink("leads",     "🎯 Leads",     active),
-        navLink("settings",  "⚙️  Settings", active),
-        h("a", { href: "#", onclick: function (e) { e.preventDefault(); logout(); } }, ["🚪 Log out"])
+        navLink("dashboard", "Dashboard", active),
+        navLink("insights",  "Insights",  active),
+        navLink("websites",  "Sites",  active),
+        navLink("training",  "Train",  active),
+        navLink("convos",    "Inbox", active),
+        navLink("leads",     "Leads",     active),
+        navLink("settings",  "Settings", active),
+        h("a", { href: "#", onclick: function (e) { e.preventDefault(); logout(); } }, ["Log out"])
       ]),
       h("div", { class: "bot-tag" }, [
         h("div", { class: "plan" }, [(user.plan || "free").toUpperCase() + " plan"]),
