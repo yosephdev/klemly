@@ -15,7 +15,7 @@ Launch date: **July 24, 2026**
 - [x] Create Twitter/X account `@klemlyhq`
 - [x] Set up Discord community
 - [x] Prepare Product Hunt thumbnail and five gallery slides
-- [x] Add external feedback PDF to the website
+- [x] Review external Product Hunt feedback file and convert the highest-impact notes into product work
 
 ## Completed Launch Prep
 
@@ -53,16 +53,15 @@ Launch date: **July 24, 2026**
 
 ## Completed Standout Improvements
 
-- [x] Added `Klemly-feedback.pdf` to the served landing assets
-- [x] Added launch feedback/social proof section to the landing page
-- [x] Highlighted the strongest differentiator: honest "I don't know" escalation
-- [x] Surfaced external 8/10 feedback as proof
-- [x] Added CTA to read the feedback PDF
-- [x] Highlighted positive feedback themes:
-  - Honest escalation instead of hallucination
-  - Multi-language accuracy
-  - Simple pricing
-  - One-line embed
+- [x] Added ValidateHunt badge to the landing page
+- [x] Removed the served feedback PDF from the website
+- [x] Implemented the highest-priority feedback themes:
+  - Usage dashboard and free-to-paid progress indicator
+  - Slack and Discord escalation notifications
+  - Knowledge gaps report for unanswered or low-confidence questions
+  - Brand voice/tone presets
+  - Language preference settings per site
+- [x] Preserved the strongest differentiator: honest "I don't know" escalation instead of hallucination
 
 ## Completed Post-Launch Operating Plan
 
@@ -88,5 +87,5 @@ Launch date: **July 24, 2026**
 
 - Product Hunt is live.
 - Marketing folder now contains the launch command center, channel copy, demo-video script, SEO plan, Product Hunt gallery assets, and the completed launch checklist.
-- Website now links directly to the external feedback PDF at `/assets/klemly-feedback.pdf`.
+- Website now shows the ValidateHunt badge without serving the private feedback PDF.
 - No vote-solicitation language remains in the checklist.

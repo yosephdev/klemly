@@ -24,14 +24,22 @@ function escapeHtml(s) {
     .replace(/'/g, "&#39;");
 }
 
-async function notifyEscalation({ ownerEmail, conversationId, visitorName, lastMessage, websiteName, baseUrl }) {
-  const link = `${baseUrl}/dashboard#conversations/${conversationId}`;
+function parseConfig(widgetConfig) {
+  if (!widgetConfig) return {};
+  if (typeof widgetConfig === "object") return widgetConfig;
+  try { return JSON.parse(widgetConfig); }
+  catch { return {}; }
+}
+
+async function notifyEscalation({ ownerEmail, conversationId, visitorName, lastMessage, websiteName, baseUrl, widgetConfig }) {
+  const cfg = parseConfig(widgetConfig);
+  const link = `${baseUrl}/dashboard#convos/${conversationId}`;
   const safeName    = escapeHtml(websiteName);
   const safeVisitor = escapeHtml(visitorName || "Anonymous");
   const safeMsg     = escapeHtml(lastMessage);
   const safeLink    = escapeHtml(link);
 
-  if (getTransporter()) {
+  if (cfg.emailNotifications !== false && getTransporter()) {
     try {
       await getTransporter().sendMail({
         from:    process.env.SMTP_FROM,
@@ -46,13 +54,33 @@ async function notifyEscalation({ ownerEmail, conversationId, visitorName, lastM
     } catch (e) { console.error("Email notify error:", e.message); }
   }
 
-  if (process.env.SLACK_WEBHOOK_URL) {
+  const slackWebhook = cfg.slackWebhookUrl || process.env.SLACK_WEBHOOK_URL;
+  if (slackWebhook) {
     try {
       // Slack accepts plain text; no HTML to escape.
-      await axios.post(process.env.SLACK_WEBHOOK_URL, {
+      await axios.post(slackWebhook, {
         text: `🆘 *Human support needed* on *${websiteName}*\n*Visitor:* ${visitorName || "Anonymous"}\n*Last message:* ${lastMessage}\n<${link}|View conversation>`,
       }, { timeout: 8000 });
     } catch (e) { console.error("Slack notify error:", e.message); }
+  }
+
+  const discordWebhook = cfg.discordWebhookUrl || process.env.DISCORD_WEBHOOK_URL;
+  if (discordWebhook) {
+    try {
+      await axios.post(discordWebhook, {
+        content: `Human support needed on ${websiteName}`,
+        embeds: [{
+          title: "Customer needs human support",
+          url: link,
+          color: 0x2563eb,
+          fields: [
+            { name: "Website", value: websiteName || "Unknown", inline: true },
+            { name: "Visitor", value: visitorName || "Anonymous", inline: true },
+            { name: "Last message", value: String(lastMessage || "").slice(0, 900) || "No message" },
+          ],
+        }],
+      }, { timeout: 8000 });
+    } catch (e) { console.error("Discord notify error:", e.message); }
   }
 }
 

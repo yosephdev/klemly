@@ -167,6 +167,7 @@
       h("div", { class: "brand" }, brandSidebar()),
       h("nav", null, [
         navLink("dashboard", "📊 Dashboard", active),
+        navLink("insights",  "🧭 Insights",  active),
         navLink("websites",  "🌐 Websites",  active),
         navLink("training",  "🧠 Training",  active),
         navLink("convos",    "💬 Conversations", active),
@@ -200,14 +201,16 @@
   // ===== Pages =====
   function pageDashboard() {
     var statsBox = h("div", { class: "grid-stats" });
+    var usageBox = h("div", { class: "card usage-card" }, [h("h2", null, ["Usage this month"]), h("div", null, ["Loading usage..."])]);
+    var gapsBox = h("div", { class: "card" }, [h("h2", null, ["Knowledge gaps"]), h("div", null, ["Loading gaps..."])]);
     var setupBox = h("div", { class: "card setup-card" }, [
       h("h2", null, ["Launch checklist"]),
       h("div", null, ["Loading setup status..."])
     ]);
     var recent   = h("div", { class: "card" }, [h("h2", null, ["Recent conversations"]), h("div", null, ["Loading..."])]);
 
-    Promise.all([api("/conversations/stats"), api("/conversations?page=1"), api("/websites")]).then(function (r) {
-      var s = r[0], convos = r[1], sites = r[2];
+    Promise.all([api("/conversations/stats"), api("/conversations?page=1"), api("/websites"), api("/insights/usage"), api("/insights/knowledge-gaps?limit=5")]).then(function (r) {
+      var s = r[0], convos = r[1], sites = r[2], usage = r[3], gaps = r[4];
       statsBox.innerHTML = "";
       [
         ["Total conversations", s.total || 0],
@@ -228,14 +231,116 @@
       else recent.appendChild(renderConvoTable(convos.slice(0, 8)));
 
       renderSetupChecklist(setupBox, sites, convos.length);
+      renderUsageCard(usageBox, usage);
+      renderGapPreview(gapsBox, gaps);
     }).catch(function (e) { toast(e.message, "err"); });
 
     return layout(h("div", null, [
       h("div", { class: "page-head" }, [h("div", null, [h("h1", null, ["Hi " + user.name.split(" ")[0] + " 👋"]), h("p", null, ["Here is what is happening across your sites."])])]),
       statsBox,
+      h("div", { class: "dashboard-two" }, [usageBox, gapsBox]),
       setupBox,
       recent
     ]), "dashboard");
+  }
+
+  function renderUsageCard(box, usage) {
+    box.innerHTML = "";
+    var pct = usage.percent || 0;
+    box.appendChild(h("div", { class: "card-headline" }, [
+      h("div", null, [
+        h("h2", null, ["Usage this month"]),
+        h("p", null, [usage.used + " of " + usage.limit + " chat sessions used"])
+      ]),
+      h("strong", null, [pct + "%"])
+    ]));
+    box.appendChild(h("div", { class: "meter", "aria-label": "Monthly usage" }, [
+      h("span", { style: "width:" + pct + "%" })
+    ]));
+    box.appendChild(h("div", { class: "usage-meta" }, [
+      h("span", null, [usage.remaining + " remaining"]),
+      h("span", null, ["Projected " + usage.projected + " this month"]),
+      h("span", null, [usage.days_remaining + " days left"])
+    ]));
+    if (usage.projected > usage.limit) {
+      box.appendChild(h("div", { class: "notice warn" }, ["Projected to pass the plan limit. Upgrade before traffic gets clipped."]));
+    }
+  }
+
+  function renderGapPreview(box, gaps) {
+    box.innerHTML = "";
+    box.appendChild(h("div", { class: "card-headline" }, [
+      h("div", null, [
+        h("h2", null, ["Knowledge gaps"]),
+        h("p", null, ["Unanswered questions that should become training content."])
+      ]),
+      h("button", { class: "btn btn-outline btn-sm", onclick: function () { navigate("insights"); } }, ["Open"])
+    ]));
+    if (!gaps.length) {
+      box.appendChild(h("div", { class: "empty compact" }, ["No open gaps yet. Escalations will appear here."]));
+      return;
+    }
+    box.appendChild(h("div", { class: "gap-list" }, gaps.map(renderGapItem)));
+  }
+
+  function renderGapItem(g) {
+    return h("div", { class: "gap-item" }, [
+      h("div", null, [
+        h("div", { class: "gap-question" }, [g.question]),
+        h("div", { class: "gap-meta" }, [
+          g.website_name + " · " + new Date(g.created_at * 1000).toLocaleString()
+        ]),
+        g.suggested_content ? h("div", { class: "gap-suggestion" }, [g.suggested_content]) : null
+      ]),
+      h("button", { class: "btn btn-ghost btn-sm", onclick: function () {
+        api("/insights/knowledge-gaps/" + g.id, { method: "PATCH", body: { status: "resolved" } })
+          .then(function () { toast("Marked resolved"); navigate("insights"); })
+          .catch(function (e) { toast(e.message, "err"); });
+      } }, ["Resolve"])
+    ]);
+  }
+
+  function pageInsights() {
+    var usageBox = h("div", { class: "card usage-card" }, [h("h2", null, ["Usage this month"]), h("div", null, ["Loading..."])]);
+    var gapsBox = h("div", { class: "card" }, [h("h2", null, ["Knowledge gaps"]), h("div", null, ["Loading..."])]);
+
+    Promise.all([api("/insights/usage"), api("/insights/knowledge-gaps?limit=50")]).then(function (r) {
+      renderUsageCard(usageBox, r[0]);
+      gapsBox.innerHTML = "";
+      gapsBox.appendChild(h("div", { class: "card-headline" }, [
+        h("div", null, [
+          h("h2", null, ["Knowledge gaps report"]),
+          h("p", null, ["Questions Klemly escalated because the answer was missing or uncertain."])
+        ]),
+        h("button", { class: "btn btn-outline btn-sm", onclick: function () { navigate("training"); } }, ["Add training"])
+      ]));
+      if (!r[1].length) gapsBox.appendChild(h("div", { class: "empty compact" }, ["No open gaps. When the AI says it needs a human, the question will appear here."]));
+      else gapsBox.appendChild(h("div", { class: "gap-list wide" }, r[1].map(renderGapItem)));
+    }).catch(function (e) { toast(e.message, "err"); });
+
+    var compete = h("div", { class: "card" }, [
+      h("h2", null, ["How Klemly wins"]),
+      h("div", { class: "strategy-grid" }, [
+        strategyItem("Against credit-based bots", "Show plain session usage and clear upgrade timing instead of hiding value behind AI credits."),
+        strategyItem("Against bigger suites", "Stay focused on grounded answers, honest escalation, and fast setup instead of building a bloated inbox suite."),
+        strategyItem("Against pay-per-resolution", "Make failed answers useful by turning them into training gaps, not billable events."),
+        strategyItem("Against generic widgets", "Let teams set tone and language per site so replies sound intentional on day one.")
+      ])
+    ]);
+
+    return layout(h("div", null, [
+      h("div", { class: "page-head" }, [h("div", null, [h("h1", null, ["Insights"]), h("p", null, ["Usage, unanswered questions, and the loops that make the assistant sharper."])])]),
+      usageBox,
+      gapsBox,
+      compete
+    ]), "insights");
+  }
+
+  function strategyItem(title, body) {
+    return h("div", { class: "strategy-item" }, [
+      h("h3", null, [title]),
+      h("p", null, [body])
+    ]);
   }
 
   function renderSetupChecklist(box, sites, convoCount) {
@@ -404,17 +509,72 @@
       greeting.value = cfg.greeting || "Hi! How can I help?";
       var discount = h("input", { class: "input", placeholder: "e.g. SWITCH20" });
       discount.value = cfg.discountCode || "";
+      var toneOptions = [
+        ["friendly", "Friendly and helpful"],
+        ["professional", "Professional"],
+        ["casual", "Casual"],
+        ["concise", "Concise"],
+        ["formal", "Formal"]
+      ];
+      var tone = h("select", { class: "input" }, toneOptions.map(function (o) {
+        return h("option", { value: o[0] }, [o[1]]);
+      }));
+      tone.value = cfg.tone || "friendly";
+      var languageOptions = [
+        ["auto", "Auto-detect visitor language"],
+        ["en", "English"],
+        ["es", "Spanish"],
+        ["de", "German"],
+        ["fr", "French"],
+        ["pt", "Portuguese"],
+        ["it", "Italian"],
+        ["nl", "Dutch"],
+        ["ja", "Japanese"],
+        ["zh", "Chinese"],
+        ["ko", "Korean"],
+        ["ar", "Arabic"],
+        ["sv", "Swedish"],
+        ["pl", "Polish"],
+        ["ru", "Russian"]
+      ];
+      var languagePreference = h("select", { class: "input" }, languageOptions.map(function (o) {
+        return h("option", { value: o[0] }, [o[1]]);
+      }));
+      languagePreference.value = cfg.languagePreference || "auto";
+      var tonePreview = h("div", { class: "tone-preview" });
+      var slackWebhook = h("input", { class: "input", placeholder: "https://hooks.slack.com/services/..." });
+      slackWebhook.value = cfg.slackWebhookUrl || "";
+      var discordWebhook = h("input", { class: "input", placeholder: "https://discord.com/api/webhooks/..." });
+      discordWebhook.value = cfg.discordWebhookUrl || "";
+      var emailNotifications = h("input", { type: "checkbox" });
+      emailNotifications.checked = cfg.emailNotifications !== false;
       var requireLead = h("input", { type: "checkbox" });
       requireLead.checked = cfg.requireLead !== false;
       var removeBrand = h("input", { type: "checkbox" });
       removeBrand.checked = !!cfg.removeBrand;
       removeBrand.disabled = user.plan !== "business";
 
-      var save = h("button", { class: "btn", onclick: function () {
-        var newCfg = {
-          theme: cfg.theme, botName: botName.value, greeting: greeting.value,
-          discountCode: discount.value, requireLead: requireLead.checked, removeBrand: removeBrand.checked
+      function updateTonePreview() {
+        var samples = {
+          friendly: "Absolutely - here is the quick answer, and I can connect you with a person if you want more detail.",
+          professional: "Yes. Here are the relevant details based on the information available.",
+          casual: "Yep - here is the short version. I can hand this to a teammate if you need more help.",
+          concise: "Yes. Summary: this is available, and human support can help with edge cases.",
+          formal: "Yes. Based on the available information, this is supported. I can escalate the request if further assistance is required."
         };
+        tonePreview.textContent = samples[tone.value] || samples.friendly;
+      }
+      tone.addEventListener("change", updateTonePreview);
+      updateTonePreview();
+
+      var save = h("button", { class: "btn", onclick: function () {
+        var newCfg = Object.assign({}, cfg, {
+          theme: cfg.theme, botName: botName.value, greeting: greeting.value,
+          discountCode: discount.value, requireLead: requireLead.checked, removeBrand: removeBrand.checked,
+          tone: tone.value, languagePreference: languagePreference.value,
+          slackWebhookUrl: slackWebhook.value, discordWebhookUrl: discordWebhook.value,
+          emailNotifications: emailNotifications.checked
+        });
         api("/websites/" + s.id, { method: "PUT", body: { widget_config: newCfg } })
           .then(function () { toast("Saved"); navigate("websites"); })
           .catch(function (e) { toast(e.message, "err"); });
@@ -426,7 +586,12 @@
         themeGrid,
         h("div", { class: "field" }, [h("label", null, ["Bot name"]), botName]),
         h("div", { class: "field" }, [h("label", null, ["Welcome message"]), greeting]),
+        h("div", { class: "field" }, [h("label", null, ["Brand voice"]), tone, tonePreview]),
+        h("div", { class: "field" }, [h("label", null, ["Language preference"]), languagePreference]),
         h("div", { class: "field" }, [h("label", null, ["Competitor discount code (auto-shown when visitor mentions a competitor)"]), discount]),
+        h("div", { class: "field" }, [h("label", null, ["Slack escalation webhook"]), slackWebhook]),
+        h("div", { class: "field" }, [h("label", null, ["Discord escalation webhook"]), discordWebhook]),
+        h("div", { class: "field" }, [h("label", null, [emailNotifications, " Email me when a visitor needs human help"])]),
         h("div", { class: "field" }, [h("label", null, [requireLead, " Require name + email before chat"])]),
         h("div", { class: "field" }, [h("label", null, [removeBrand, " Remove 'Powered by " + BRAND + "' badge", user.plan !== "business" ? h("small", { style: "color:var(--muted);margin-left:6px" }, ["(Business plan only)"]) : null])]),
         save
@@ -514,7 +679,7 @@
     var search = h("input", { class: "input", placeholder: "Search by email, name, or message content...", style: "max-width:360px" });
     var list = h("div", { class: "convo-list" });
     var convoView = h("div", { class: "convo-view" }, [h("div", { class: "empty" }, ["Select a conversation"])]);
-    var selectedId = null;
+    var selectedId = routeArg;
 
     function loadList() {
       var q = search.value ? "?search=" + encodeURIComponent(search.value) : "";
@@ -566,6 +731,7 @@
 
     search.addEventListener("input", function () { clearTimeout(window._svxTm); window._svxTm = setTimeout(loadList, 300); });
     loadList();
+    if (selectedId) openConvo(selectedId);
 
     return layout(h("div", null, [
       h("div", { class: "page-head" }, [h("div", null, [h("h1", null, ["Conversations"]), h("p", null, ["All visitor chats across your websites."])]), search]),
@@ -669,6 +835,7 @@
     var page;
     switch (view) {
       case "websites": page = pageWebsites(); break;
+      case "insights": page = pageInsights(); break;
       case "editsite": page = pageEditSite(); break;
       case "training": page = pageTraining(); break;
       case "convos":   page = pageConvos();   break;

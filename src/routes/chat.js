@@ -73,11 +73,17 @@ router.post("/", limiter, async (req, res) => {
   db.prepare("UPDATE conversations SET sentiment_score=?, updated_at=?, human_takeover=?, status=? WHERE id=?")
     .run(score, ts, escalate ? 1 : 0, escalate ? "escalated" : "open", conv.id);
 
+  if (result.escalate) {
+    db.prepare("INSERT INTO knowledge_gaps (id,website_id,conversation_id,question,suggested_content,created_at) VALUES (?,?,?,?,?,?)")
+      .run(uuid(), site.id, conv.id, message, result.suggestedContent || null, ts);
+  }
+
   if (result.escalate && !conv.human_takeover) {
     notifyEscalation({
       ownerEmail: owner.email, conversationId: conv.id, visitorName: conv.lead_name,
       lastMessage: message, websiteName: site.name,
       baseUrl: process.env.BASE_URL || "http://localhost:3000",
+      widgetConfig: site.widget_config,
     }).catch(() => {});
   }
 

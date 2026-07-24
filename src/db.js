@@ -98,6 +98,17 @@ function initSchema(db) {
       UNIQUE(user_id, month)
     );
 
+    CREATE TABLE IF NOT EXISTS knowledge_gaps (
+      id TEXT PRIMARY KEY,
+      website_id TEXT NOT NULL REFERENCES websites(id) ON DELETE CASCADE,
+      conversation_id TEXT REFERENCES conversations(id) ON DELETE SET NULL,
+      question TEXT NOT NULL,
+      suggested_content TEXT,
+      status TEXT NOT NULL DEFAULT "open",
+      created_at INTEGER NOT NULL DEFAULT (unixepoch()),
+      resolved_at INTEGER
+    );
+
     CREATE INDEX IF NOT EXISTS idx_conversations_website ON conversations(website_id);
     CREATE INDEX IF NOT EXISTS idx_conversations_site_status ON conversations(website_id, status);
     CREATE INDEX IF NOT EXISTS idx_conversations_updated ON conversations(updated_at);
@@ -105,6 +116,8 @@ function initSchema(db) {
     CREATE INDEX IF NOT EXISTS idx_knowledge_website ON knowledge_chunks(website_id);
     CREATE INDEX IF NOT EXISTS idx_leads_website ON leads(website_id);
     CREATE INDEX IF NOT EXISTS idx_websites_apikey ON websites(api_key);
+    CREATE INDEX IF NOT EXISTS idx_gaps_website_status ON knowledge_gaps(website_id, status);
+    CREATE INDEX IF NOT EXISTS idx_gaps_created ON knowledge_gaps(created_at);
   `);
 
   // Lazy migration: add token_version if upgrading an existing DB.

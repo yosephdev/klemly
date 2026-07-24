@@ -65,16 +65,37 @@ function req(server, method, path, body, token) {
     r = await req(server, "POST", "/api/websites", { name: "Acme", domain: "acme.com" }, token);
     check("POST /api/websites 201 + kl_ prefix", r.status === 201 && r.json.api_key && r.json.api_key.startsWith("kl_"), r.json && r.json.api_key);
     const apiKey = r.json && r.json.api_key;
+    const siteId = r.json && r.json.id;
+
+    r = await req(server, "PUT", "/api/websites/" + siteId, {
+      widget_config: {
+        theme: "blue",
+        botName: "Acme Bot",
+        greeting: "Hi",
+        discountCode: "SWITCH20",
+        requireLead: true,
+        tone: "concise",
+        languagePreference: "sv",
+        slackWebhookUrl: "https://hooks.slack.com/services/test",
+        discordWebhookUrl: "https://discord.com/api/webhooks/test",
+        emailNotifications: true,
+      }
+    }, token);
+    check("PUT /api/websites/:id saves launch feedback settings", r.status === 200 && r.json.widget_config.tone === "concise" && r.json.widget_config.languagePreference === "sv");
 
     r = await req(server, "GET", "/api/websites/public/" + apiKey);
-    check("GET /api/websites/public/:key 200", r.status === 200 && r.json.widget_config && !r.json.widget_config.discountCode,
-      "discountCode is " + (r.json && r.json.widget_config && r.json.widget_config.discountCode === undefined ? "stripped (good)" : "leaked!"));
+    const publicCfg = r.json && r.json.widget_config;
+    check("GET /api/websites/public/:key strips private fields",
+      r.status === 200 && publicCfg && publicCfg.discountCode === undefined && publicCfg.slackWebhookUrl === undefined && publicCfg.discordWebhookUrl === undefined,
+      "private fields " + (publicCfg && publicCfg.slackWebhookUrl === undefined ? "stripped" : "leaked"));
+
+    r = await req(server, "GET", "/api/insights/usage", null, token);
+    check("GET /api/insights/usage 200", r.status === 200 && r.json.limit === 100 && typeof r.json.projected === "number", JSON.stringify(r.json));
+
+    r = await req(server, "GET", "/api/insights/knowledge-gaps", null, token);
+    check("GET /api/insights/knowledge-gaps 200", r.status === 200 && Array.isArray(r.json));
 
     // SSRF guard
-    r = await req(server, "POST", "/api/training/" + r.json.id + "/url", { url: "http://169.254.169.254/latest/meta-data/" }, token);
-    // Note: the path uses the public website id, not the api_key. Fetch the actual id first.
-    const sites = (await req(server, "GET", "/api/websites", null, token)).json;
-    const siteId = sites[0].id;
     r = await req(server, "POST", `/api/training/${siteId}/url`, { url: "http://169.254.169.254/latest/meta-data/" }, token);
     check("SSRF guard blocks 169.254.169.254", r.status === 400 && /Disallowed|private|reserved/i.test(r.raw || ""), "status=" + r.status + " body=" + r.raw);
 

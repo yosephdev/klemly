@@ -9,8 +9,11 @@ router.get("/public/:apiKey", (req, res) => {
   const site = db.prepare("SELECT id, name, widget_config FROM websites WHERE api_key = ?").get(req.params.apiKey);
   if (!site) return res.status(404).json({ error: "Not found" });
   const cfg = JSON.parse(site.widget_config);
-  // Don't leak the discount code to the public config; it's applied server-side now.
+  // Keep private server-side automations out of the public widget config.
   delete cfg.discountCode;
+  delete cfg.slackWebhookUrl;
+  delete cfg.discordWebhookUrl;
+  delete cfg.emailNotifications;
   res.json({ name: site.name, widget_config: cfg });
 });
 
@@ -38,6 +41,8 @@ router.post("/", (req, res) => {
     theme: "blue", botName: "AI Assistant",
     greeting: "Hi! How can I help you today?",
     discountCode: "", requireLead: true,
+    tone: "friendly", languagePreference: "auto",
+    slackWebhookUrl: "", discordWebhookUrl: "", emailNotifications: true,
   });
   db.prepare("INSERT INTO websites (id, user_id, name, domain, api_key, widget_config) VALUES (?,?,?,?,?,?)")
     .run(id, req.user.id, name, domain, api_key, cfg);

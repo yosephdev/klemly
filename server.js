@@ -26,7 +26,7 @@ app.use(helmet({
       "default-src": ["'self'"],
       "script-src":  ["'self'", "'unsafe-inline'"],
       "style-src":   ["'self'", "'unsafe-inline'"],
-      "img-src":     ["'self'", "data:"],
+      "img-src":     ["'self'", "data:", "https://validatehunt.com"],
       "connect-src": ["'self'"],
       "frame-ancestors": ["'none'"],
     },
@@ -62,6 +62,7 @@ app.use("/api/auth",          require("./src/routes/auth"));
 app.use("/api/training",      require("./src/routes/training"));
 app.use("/api/conversations", require("./src/routes/conversations"));
 app.use("/api/leads",         require("./src/routes/leads"));
+app.use("/api/insights",      require("./src/routes/insights"));
 app.use("/api/stripe",        require("./src/routes/stripe"));
 
 app.get("/health", (req, res) => res.json({ ok: true, version: "1.0.0", brand: "Klemly" }));
