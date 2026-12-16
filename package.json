@@ -9,7 +9,11 @@
     "smoke": "node scripts/smoke.js",
     "video:dev": "remotion studio remotion/index.ts",
     "video:render": "remotion render remotion/index.ts KlemlyDemo out/klemly-demo.mp4",
-    "ph:images": "remotion still remotion/index.ts PHGallery01Hero marketing/product-hunt/gallery-01-hero.png && remotion still remotion/index.ts PHGallery02Install marketing/product-hunt/gallery-02-install.png && remotion still remotion/index.ts PHGallery03Train marketing/product-hunt/gallery-03-train.png && remotion still remotion/index.ts PHGallery04Handoff marketing/product-hunt/gallery-04-handoff.png && remotion still remotion/index.ts PHGallery05Pricing marketing/product-hunt/gallery-05-pricing.png && remotion still remotion/index.ts PHThumbnail marketing/product-hunt/thumbnail-240.png"
+    "ph:images": "remotion still remotion/index.ts PHGallery01Hero marketing/product-hunt/gallery-01-hero.png && remotion still remotion/index.ts PHGallery02Install marketing/product-hunt/gallery-02-install.png && remotion still remotion/index.ts PHGallery03Train marketing/product-hunt/gallery-03-train.png && remotion still remotion/index.ts PHGallery04Handoff marketing/product-hunt/gallery-04-handoff.png && remotion still remotion/index.ts PHGallery05Pricing marketing/product-hunt/gallery-05-pricing.png && remotion still remotion/index.ts PHThumbnail marketing/product-hunt/thumbnail-240.png",
+    "dev:worker": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate:local": "wrangler d1 migrations apply klemly --local",
+    "migrate:remote": "wrangler d1 migrations apply klemly --remote"
   },
   "dependencies": {
     "@remotion/cli": "4.0.490",
@@ -22,6 +26,7 @@
     "express": "^4.21.2",
     "express-rate-limit": "^7.5.0",
     "helmet": "^8.0.0",
+    "hono": "^5.0.3",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.0.0",
     "nodemailer": "^9.0.3",
@@ -31,11 +36,13 @@
     "react-dom": "18.3.1",
     "remotion": "4.0.490",
     "stripe": "^17.5.0",
+    "unpdf": "^3.1.0",
     "uuid": "^11.0.0",
     "zod": "4.3.6"
   },
   "devDependencies": {
-    "nodemon": "^3.1.9"
+    "nodemon": "^3.1.9",
+    "wrangler": "^4.174.0"
   },
   "engines": {
     "node": ">=18.0.0"

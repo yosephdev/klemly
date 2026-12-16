@@ -1,0 +1,33 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "klemly",
+	"main": "worker/index.mjs",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat"],
+	// Tested on workers.dev first; the www.klemly.com custom domain is added at cutover.
+	"workers_dev": true,
+	"preview_urls": false,
+	"build": { "command": "node scripts/build-assets.mjs" },
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "none",
+		"run_worker_first": ["/api/*", "/health", "/dashboard", "/dashboard/*"]
+	},
+	"observability": { "enabled": true },
+	"vars": {
+		"BASE_URL": "https://www.klemly.com"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "klemly",
+			"database_id": "653d075d-5c30-4db8-9556-1387c2c95b6a",
+			"migrations_dir": "migrations"
+		}
+	],
+	"vectorize": [
+		{ "binding": "VECTORS", "index_name": "klemly-chunks" }
+	]
+}
