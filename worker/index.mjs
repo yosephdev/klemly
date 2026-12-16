@@ -34,6 +34,16 @@ app.onError((err, c) => {
   return c.req.path.startsWith("/api/") ? c.json({ error: "Server error" }, 500) : c.text("Internal Server Error", 500);
 });
 
+// klemly.com -> www.klemly.com (this redirect used to live on Render).
+app.use("*", async (c, next) => {
+  const url = new URL(c.req.url);
+  if (url.hostname === "klemly.com") {
+    url.hostname = "www.klemly.com";
+    return c.redirect(url.toString(), 301);
+  }
+  await next();
+});
+
 app.get("/health", c => c.json({ ok: true, version: "1.0.0", brand: "Klemly" }));
 
 // ---------- Stripe webhook (needs the raw body) ----------
@@ -174,7 +184,7 @@ app.post("/api/chat", async c => {
       widgetConfig: site.widget_config, visitorName: conv.lead_name,
     });
   } catch (e) {
-    console.error("OpenAI error:", e.message);
+    console.error("AI error:", e.message);
     return c.json({ error: "AI temporarily unavailable" }, 502);
   }
 
@@ -295,7 +305,7 @@ app.delete("/api/websites/:id", requireAuth, async c => {
 function trainingError(c, error, fallbackStatus = 500) {
   const message = error?.message || "Training failed";
   if (error?.code === "insufficient_quota" || error?.type === "insufficient_quota" || /exceeded your current quota/i.test(message)) {
-    return c.json({ error: "AI training is temporarily unavailable because the OpenAI quota or billing limit was reached." }, 503);
+    return c.json({ error: "AI training is paused because today's free AI allowance is used up. Try again tomorrow." }, 503);
   }
   return c.json({ error: message }, fallbackStatus);
 }
@@ -566,6 +576,7 @@ const dashboard = async c => {
 app.get("/dashboard", dashboard);
 app.get("/dashboard/*", dashboard);
 
-app.notFound(c => (c.req.path.startsWith("/api/") ? c.json({ error: "Not found" }, 404) : c.text("Not found", 404)));
+// Everything else is a static file (landing pages, widget), or a 404.
+app.notFound(c => (c.req.path.startsWith("/api/") ? c.json({ error: "Not found" }, 404) : c.env.ASSETS.fetch(c.req.raw)));
 
 export default app;

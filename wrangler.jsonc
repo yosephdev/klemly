@@ -4,8 +4,11 @@
 	"main": "worker/index.mjs",
 	"compatibility_date": "2026-12-01",
 	"compatibility_flags": ["nodejs_compat"],
-	// Tested on workers.dev first; the www.klemly.com custom domain is added at cutover.
 	"workers_dev": true,
+	"routes": [
+		{ "pattern": "www.klemly.com", "custom_domain": true },
+		{ "pattern": "klemly.com", "custom_domain": true }
+	],
 	"preview_urls": false,
 	"build": { "command": "node scripts/build-assets.mjs" },
 	"assets": {
@@ -13,7 +16,7 @@
 		"binding": "ASSETS",
 		"html_handling": "auto-trailing-slash",
 		"not_found_handling": "none",
-		"run_worker_first": ["/api/*", "/health", "/dashboard", "/dashboard/*"]
+		"run_worker_first": true
 	},
 	"observability": { "enabled": true },
 	"vars": {
@@ -27,7 +30,8 @@
 			"migrations_dir": "migrations"
 		}
 	],
+	"ai": { "binding": "AI" },
 	"vectorize": [
-		{ "binding": "VECTORS", "index_name": "klemly-chunks" }
+		{ "binding": "VECTORS", "index_name": "klemly-knowledge" }
 	]
 }
