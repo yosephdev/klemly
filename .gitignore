@@ -22,3 +22,4 @@ SECRETS_ROTATION.md
 cleanup-and-push.ps1
 .gstack/
 .dev.vars
+.wrangler/
